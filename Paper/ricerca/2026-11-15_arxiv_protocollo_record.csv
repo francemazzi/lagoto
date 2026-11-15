@@ -1,0 +1,389 @@
+arxiv_id,versione,prima_versione,ultima_versione,titolo,primo_autore,n_autori,termini_e_rango
+2303.16756,v2,2023-03-24,2023-08-05,Large Language Models for Healthcare Data Augmentation: An Example on Patient-Trial Matching,Jiayi Yuan,4,interoperability#17
+2304.13343,v4,2023-04-26,2025-03-18,SCM: Enhancing Large Language Model with Self-Controlled Memory Framework,Bing Wang,9,"""long-term memory""#18"
+2305.10250,v3,2023-05-17,2023-05-21,MemoryBank: Enhancing Large Language Models with Long-Term Memory,Wanjun Zhong,5,"""long-term memory""#5"
+2306.07174,v1,2023-06-12,2023-06-12,Augmenting Language Models with Long-Term Memory,Weizhi Wang,7,"""long-term memory""#23"
+2307.02738,v3,2023-07-06,2023-10-03,RecallM: An Adaptable Memory Mechanism with Temporal Understanding for Large Language Models,Brandon Kynoch,3,"""long-term memory""#15"
+2307.06945,v4,2023-07-13,2024-05-08,In-context Autoencoder for Context Compression in a Large Language Model,Tao Ge,6,"""context management""#5; compaction#24; ""context compression""#2"
+2308.01542,v1,2023-08-03,2023-08-03,Memory Sandbox: Transparent and Interactive Memory Management for Conversational Agents,Ziheng Huang,4,"""conversational memory""#11"
+2308.01684,v2,2023-08-03,2023-10-23,Baby's CoThought: Leveraging Large Language Models for Enhanced Reasoning in Compact Models,Zheyu Zhang,5,compaction#13
+2308.10204,v4,2023-08-20,2024-09-21,ChatEDA: A Large Language Model Powered Autonomous Agent for EDA,Zhuolun He,7,interoperability#7
+2308.15022,v4,2023-08-29,2025-08-25,Recursively Summarizing Enables Long-Term Dialogue Memory in Large Language Models,Qingyue Wang,6,"""long-term memory""#10"
+2309.06589,v1,2023-09-12,2023-09-12,Do Generative Large Language Models need billions of parameters?,Sia Gholami,2,compaction#16
+2310.03026,v3,2023-10-04,2025-04-15,LanguageMPC: Large Language Models as Decision Makers for Autonomous Driving,Hao Sha,10,interoperability#8
+2310.05015,v2,2023-10-08,2023-10-11,Compresso: Structured Pruning with Collaborative Prompting Learns Compact Large Language Models,Song Guo,4,compaction#30
+2310.08560,v2,2023-10-12,2024-02-12,MemGPT: Towards LLMs as Operating Systems,Charles Packer,7,"""context management""#23"
+2310.12989,v1,2023-09-19,2023-09-19,Enhancing Health Data Interoperability with Large Language Models: A FHIR Study,Yikuan Li,5,interoperability#1
+2310.16340,v3,2023-10-25,2024-08-02,RCAgent: Cloud Root Cause Analysis by Autonomous Agents with Tool-Augmented Large Language Models,Zefan Wang,9,"""context management""#15"
+2312.05516,v3,2023-12-09,2024-10-07,Stateful Large Language Model Serving with Pensieve,Lingfan Yu,3,"""conversation state""#1"
+2312.09397,v3,2023-12-14,2024-05-08,Personalized Autonomous Driving with Large Language Models: Field Experiments,Can Cui,9,takeover#1
+2401.02777,v2,2024-01-05,2024-01-30,From LLM to Conversational Agent: A Memory Enhanced Architecture with Fine-Tuning of Large Language Models,Na Liu,6,"""long-term memory""#14"
+2401.03506,v13,2024-01-07,2026-10-11,DiarizationLM: Speaker Diarization Post-Processing with Large Language Models,Quan Wang,6,compaction#22
+2401.11033,v4,2024-01-19,2024-04-03,FAIR Enough: How Can We Develop and Assess a FAIR-Compliant Dataset for Large Language Models' Training?,Shaina Raza,5,interoperability#27
+2402.01881,v3,2024-02-02,2025-02-26,Large Language Model Agent for Hyper-Parameter Optimization,Siyi Liu,3,interoperability#15
+2402.02803,v2,2024-02-05,2025-01-27,Large Language Model Distilling Medication Recommendation Model,Qidong Liu,7,compaction#20
+2402.10664,v1,2024-02-16,2024-02-16,Generative AI and Attentive User Interfaces: Five Strategies to Enhance Take-Over Quality in Automated Driving,Patrick Ebel,1,takeover#14
+2402.11353,v1,2024-02-17,2024-02-17,Understanding the Impact of Long-Term Memory on Self-Disclosure with Large Language Model-Driven Chatbots for Public Health Intervention,Eunkyung Jo,5,"""long-term memory""#6"
+2402.16288,v1,2024-02-26,2024-02-26,"PerLTQA: A Personal Long-Term Memory Dataset for Memory Classification, Retrieval, and Synthesis in Question Answering",Yiming Du,8,"""personal memory""#13"
+2402.17753,v1,2024-02-27,2024-02-27,Evaluating Very Long-Term Conversational Memory of LLM Agents,Adyasha Maharana,6,"""conversational memory""#6"
+2402.18649,v1,2024-02-28,2024-02-28,A New Era in LLM Security: Exploring Security Concerns in Real-World LLM-based Systems,Fangzhou Wu,5,"""chat history""#8"
+2403.10408,v1,2024-03-15,2024-03-15,SocialGenPod: Privacy-Friendly Generative AI Social Web Applications with Decentralised Personal Data Stores,Vidminas Vizgirda,3,"""chat history""#29"
+2403.17209,v4,2024-03-25,2024-06-24,Generation of Asset Administration Shell with Large Language Model Agents: Toward Semantic Interoperability in Digital Twins in the Context of Industry 4.0,Yuchen Xia,4,interoperability#9
+2403.20327,v1,2024-03-29,2024-03-29,Gecko: Versatile Text Embeddings Distilled from Large Language Models,Jinhyuk Lee,20,compaction#6
+2404.05893,v5,2024-04-08,2025-02-20,Use of a Structured Knowledge Base Enhances Metadata Curation by Large Language Models,Sowmya S. Sundaram,6,interoperability#28
+2404.09982,v4,2024-04-15,2026-10-04,INMS: Memory Sharing for Large Language Model based Agents,Hang Gao,2,"""conversational memory""#1"
+2404.10317,v2,2024-04-16,2024-04-23,LLMs4OM: Matching Ontologies with Large Language Models,Hamed Babaei Giglou,4,interoperability#5
+2404.11227,v1,2024-04-17,2024-04-17,Unlocking Memories with AI: Exploring the Role of AI-Generated Cues in Personal Reminiscing,Jun Li Jeung,2,"""personal memory""#27"
+2405.00263,v1,2024-05-01,2024-05-01,Clover: Regressive Lightweight Speculative Decoding with Sequential Knowledge,Bin Xiao,8,"""memory transfer""#16"
+2405.14768,v3,2024-05-23,2024-12-19,WISE: Rethinking the Knowledge Memory for Lifelong Model Editing of Large Language Models,Peng Wang,9,"""memory retrieval""#16"
+2405.14831,v3,2024-05-23,2025-01-14,HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models,Bernal Jiménez Gutiérrez,5,"""long-term memory""#3"
+2405.19877,v1,2024-05-30,2024-05-30,KNOW: A Real-World Ontology for Knowledge Capture with Large Language Models,Arto Bendiken,1,interoperability#29
+2405.20234,v3,2024-05-30,2024-09-06,Hidden in Plain Sight: Exploring Chat History Tampering in Interactive Language Models,Cheng'an Wei,6,"""chat history""#3"
+2406.02376,v2,2024-06-04,2024-06-17,Retaining Key Information under High Compression Ratios: Query-Guided Compressor for LLMs,Zhiwei Cao,7,"""context compression""#30"
+2406.05317,v2,2024-06-08,2024-10-25,LoCoCo: Dropping In Convolutions for Long Context Compression,Ruisi Cai,4,"""context compression""#28"
+2406.06110,v1,2024-06-10,2024-06-10,Recurrent Context Compression: Efficiently Expanding the Context Window of LLM,Chensen Huang,8,"""context compression""#11"
+2406.11132,v2,2024-06-17,2025-02-13,RePrompt: Planning by Automatic Prompt Engineering for Large Language Models Agents,Weizhe Chen,3,"""chat history""#4"
+2406.13618,v2,2024-06-19,2024-11-05,In-Context Former: Lightning-fast Compressing Context for Large Language Model,Xiangfeng Wang,6,"""context compression""#13"
+2407.07791,v2,2024-07-10,2024-07-23,Flooding Spread of Manipulated Knowledge in LLM-Based Multi-Agent Communities,Tianjie Ju,10,"""chat history""#12"
+2407.10162,v1,2024-07-14,2024-07-14,ChatLogic: Integrating Logic Programming with Large Language Models for Multi-Step Reasoning,Zhongsheng Wang,5,"""long-term memory""#13"
+2408.00274,v1,2024-08-01,2024-08-01,QUITO: Accelerating Long-Context Reasoning through Query-Guided Context Compression,Wenshan Wang,5,"""context compression""#23"
+2408.07238,v3,2024-08-13,2026-02-20,Beyond Mimicry to Contextual Guidance: Knowledge Distillation for Interactive AI,Tong Wang,2,"""conversation state""#20"
+2408.11849,v1,2024-08-13,2024-08-13,Style-Talker: Finetuning Audio Language Model and Style-Based Text-to-Speech Model for Fast Spoken Dialogue Generation,Yinghao Aaron Li,5,"""chat history""#19"
+2409.01579,v2,2024-09-03,2026-04-26,AdaComp: Extractive Context Compression with Adaptive Predictor for Retrieval-Augmented Large Language Models,Qianchi Zhang,5,"""context compression""#29"
+2409.03708,v2,2024-09-05,2024-09-06,RAG based Question-Answering for Contextual Response Prediction System,Sriram Veturi,5,"""chat history""#16"
+2409.08250,v2,2024-09-12,2025-02-21,OmniQuery: Contextually Augmenting Captured Multimodal Memory to Enable Personal Question Answering,Jiahao Nick Li,3,"""personal memory""#22"
+2409.10146,v1,2024-09-16,2024-09-16,LLMs4OL 2024 Overview: The 1st Large Language Models for Ontology Learning Challenge,Hamed Babaei Giglou,3,interoperability#4
+2409.14364,v4,2024-09-22,2025-09-26,Position IDs Matter: An Enhanced Position Layout for Efficient Context Compression in Large Language Models,Runsong Zhao,7,"""context compression""#4"
+2409.20222,v2,2024-09-30,2024-10-11,Beyond Prompts: Dynamic Conversational Benchmarking of Large Language Models,David Castillo-Bolado,4,"""long-term memory""#12"
+2410.02223,v2,2024-10-03,2024-10-16,EmbedLLM: Learning Compact Representations of Large Language Models,Richard Zhuang,6,compaction#10
+2410.10813,v2,2024-10-14,2025-03-04,LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory,Di Wu,6,"""chat history""#1; ""long-term memory""#1"
+2410.13553,v2,2024-10-17,2025-05-25,SynapticRAG: Enhancing Temporal Memory Retrieval in Large Language Models through Synaptic Mechanisms,Yuki Hou,4,"""memory retrieval""#3"
+2410.14731,v2,2024-10-16,2025-05-16,MatryoshkaKV: Adaptive KV Compression via Trainable Orthogonal Projection,Bokai Lin,8,"""memory transfer""#11"
+2411.02829,v2,2024-11-05,2025-06-08,CE-CoLLM: Efficient and Adaptive Large Language Models Through Cloud-Edge Collaboration,Hongpeng Jin,2,"""context management""#14"
+2412.05447,v3,2024-12-06,2025-11-06,TOBUGraph: Knowledge Graph-Based Retrieval for Enhanced LLM Performance Beyond RAG,Savini Kashmira,8,"""personal memory""#24"
+2412.13649,v3,2024-12-18,2025-06-03,SCOPE: Optimizing Key-Value Cache Compression in Long-context Generation,Jialong Wu,6,"""memory transfer""#22"
+2412.15266,v1,2024-12-17,2024-12-17,On the Structural Memory of LLM Agents,Ruihong Zeng,4,"""memory retrieval""#14"
+2412.17593,v2,2024-12-23,2025-04-29,Leveraging Memory Retrieval to Enhance LLM-based Generative Recommendation,Chengbing Wang,6,"""memory retrieval""#5"
+2412.18156,v1,2024-12-24,2024-12-24,scReader: Prompting Large Language Models to Interpret scRNA-seq Data,Cong Li,4,interoperability#30
+2412.20163,v3,2024-12-28,2025-02-12,Topic-Aware Knowledge Graph with Large Language Models for Interoperability in Recommender Systems,Minhye Jeon,3,interoperability#22
+2501.11441,v2,2025-01-20,2025-03-27,Ontology Matching with Large Language Models and Prioritized Depth-First Search,Maria Taboada,4,interoperability#24
+2501.16734,v3,2025-01-28,2025-09-02,Distilling Large Language Models for Network Active Queue Management,Shiva Raj Pokhrel,4,interoperability#11
+2502.05638,v1,2025-02-08,2025-02-08,ELMTEX: Fine-Tuning Large Language Models for Structured Clinical Information Extraction. A Case Study on Clinical Reports,Aynur Guluzade,7,interoperability#23
+2502.06494,v1,2025-02-10,2025-02-10,GuideLLM: Exploring LLM-Guided Conversation with Applications in Autobiography Interviewing,Jinhao Duan,15,"""context management""#30"
+2502.06921,v2,2025-02-10,2025-02-13,GraNNite: Enabling High-Performance Execution of Graph Neural Networks on Resource-Constrained Neural Processing Units,Arghadip Das,6,"""memory transfer""#17"
+2502.08923,v2,2025-02-13,2025-05-23,CopySpec: Accelerating LLMs with Speculative Copy-and-Paste Without Compromising Quality,Razvan-Gabriel Dumitru,4,"""chat history""#21"
+2502.13369,v3,2025-02-19,2026-01-28,Reducing Hallucinations in Language Model-based SPARQL Query Generation Using Post-Generation Memory Retrieval,Aditya Sharma,3,"""memory retrieval""#25"
+2502.13475,v2,2025-02-19,2025-02-20,LLM should think and action as a human,Haun Leung,2,"""chat history""#2"
+2502.14352,v1,2025-02-20,2025-02-20,SR-LLM: Rethinking the Structured Representation in Large Language Model,Jiahuan Zhang,10,interoperability#2
+2502.14802,v2,2025-02-20,2025-06-19,From RAG to Memory: Non-Parametric Continual Learning for Large Language Models,Bernal Jiménez Gutiérrez,5,"""long-term memory""#29"
+2503.08026,v2,2025-03-11,2025-07-28,In Prospect and Retrospect: Reflective Memory Management for Long-term Personalized Dialogue Agents,Zhen Tan,15,"""personal memory""#25"
+2503.15044,v2,2025-03-19,2025-07-01,SPADE: Structured Prompting Augmentation for Dialogue Enhancement in Machine-Generated Text Detection,Haoyi Li,4,"""chat history""#18"
+2503.21383,v1,2025-03-27,2025-03-27,Controlling Large Language Model with Latent Actions,Chengxing Jia,7,compaction#4
+2503.22688,v4,2025-03-05,2025-11-23,CodeIF-Bench: Evaluating Instruction-Following Capabilities of Large Language Models in Interactive Code Generation,Peiding Wang,7,"""context management""#11"
+2503.23514,v2,2025-03-30,2026-04-13,"If an LLM Were a Character, Would It Know Its Own Story? Evaluating Lifelong Learning in LLMs",Siqi Fan,9,"""memory retrieval""#18"
+2504.02441,v2,2025-04-03,2025-04-24,Cognitive Memory in Large Language Models,Lianlei Shan,5,"""long-term memory""#17"
+2504.04650,v2,2025-04-07,2025-04-08,Autono: A ReAct-Based Highly Robust Autonomous Agent Framework,Zihao Wu,1,"""memory transfer""#23"
+2505.00270,v2,2025-05-01,2025-06-03,Large Language Models as AI Agents for Digital Atoms and Molecules: Catalyzing a New Era in Computational Biophysics,Yijie Xia,12,"""personal memory""#5"
+2505.03364,v2,2025-05-06,2026-04-10,DroidRetriever: A Transparent and Steerable Automation System for Collaborative Mobile Information Seeking,Yiheng Bian,5,takeover#19
+2505.04016,v1,2025-05-06,2025-05-06,SLOT: Structuring the Output of Large Language Models,Darren Yow-Bang Wang,6,compaction#26
+2505.06461,v1,2025-05-09,2025-05-09,Challenging GPU Dominance: When CPUs Outperform for On-Device LLM Inference,Haolin Zhang,2,"""memory transfer""#5"
+2505.08351,v2,2025-05-13,2025-06-07,Alignment Drift in CEFR-prompted LLMs for Interactive Spanish Tutoring,Mina Almasi,2,"""chat history""#6"
+2505.09751,v1,2025-05-14,2025-05-14,FAS-LLM: Large Language Model-Based Channel Prediction for OTFS-Enabled Satellite-FAS Links,Halvin Yang,3,compaction#21
+2505.13820,v5,2025-05-20,2026-05-27,Structured Agent Distillation for Large Language Model,Jun Liu,13,compaction#17
+2505.17060,v1,2025-05-17,2025-05-17,SALMONN-omni: A Standalone Speech LLM without Codec Injection for Full-duplex Conversation,Wenyi Yu,10,"""conversation state""#17"
+2505.21487,v1,2025-05-27,2025-05-27,Hardware-Efficient Attention for Fast Decoding,Ted Zadouri,3,"""memory transfer""#24"
+2505.22905,v1,2025-05-28,2025-05-28,Profiling and optimization of multi-card GPU machine learning jobs,Marcin Lawenda,4,"""memory transfer""#15"
+2506.01114,v1,2025-06-01,2025-06-01,Reconsidering LLM Uncertainty Estimation Methods in the Wild,Yavuz Bakman,7,"""chat history""#9"
+2506.06254,v2,2025-06-06,2026-05-27,PersonaAgent: Bridging Memory and Action for Personalized LLM Agents,Weizhi Zhang,15,"""personal memory""#9"
+2506.10853,v1,2025-06-12,2025-06-12,A Study on Individual Spatiotemporal Activity Generation Method Using MCP-Enhanced Chain-of-Thought Large Language Models,Yu Zhang,3,"""personal memory""#6"
+2506.11141,v1,2025-06-11,2025-06-11,From over-reliance to smart integration: using Large-Language Models as translators between specialized modeling and simulation tools,Philippe J. Giabbanelli,4,interoperability#21
+2506.12605,v5,2025-06-14,2026-05-04,The Rise of AI Companions: Interaction with AI Companions and Psychological Well-being,Yutong Zhang,5,"""chat history""#24"
+2506.13356,v1,2025-06-16,2025-06-16,StoryBench: A Dynamic Benchmark for Evaluating Long-Term Memory with Multi Turns,Luanbo Wan,2,"""long-term memory""#28"
+2506.23225,v1,2025-06-29,2025-06-29,Masked Gated Linear Unit,Yukito Tajima,5,"""memory transfer""#10"
+2507.01299,v2,2025-07-02,2026-01-04,La RoSA: Enhancing LLM Efficiency via Layerwise Rotated Sparse Activation,Kai Liu,7,"""memory transfer""#6"
+2507.02699,v3,2025-07-03,2026-09-27,Your Mailbox Is Mine: Prompt Injection Attacks Against Real-World LLM Email Agents,Jiangrong Wu,7,takeover#9
+2507.06850,v6,2025-07-09,2026-05-09,The Dark Side of LLMs: Agent-based Attack Vectors for System-level Compromise,Matteo Lupinacci,6,takeover#7
+2507.07030,v1,2025-07-09,2025-07-09,UniConv: Unifying Retrieval and Response Generation for Large Language Models in Conversations,Fengran Mo,12,"""context management""#28"
+2507.13334,v2,2025-07-17,2025-07-21,A Survey of Context Engineering for Large Language Models,Lingrui Mei,15,"""context management""#12"
+2507.14032,v2,2025-07-18,2025-09-11,KROMA: Ontology Matching with Knowledge Retrieval and Large Language Models,Lam Nguyen,4,interoperability#12
+2507.16799,v2,2025-07-22,2025-07-23,"Test-Time-Matching: Decouple Personality, Memory, and Linguistic Style in LLM-based Role-Playing Language Agent",Xiaoyu Zhan,6,"""personal memory""#7"
+2507.19904,v1,2025-07-26,2025-07-26,CrossPL: Evaluating Large Language Models on Cross Programming Language Code Generation,Zhanhang Xiong,5,interoperability#14
+2507.22931,v3,2025-07-24,2025-09-24,Enhancing RAG Efficiency with Adaptive Context Compression,Shuyu Guo,3,"""context compression""#16"
+2508.00843,v1,2025-07-05,2025-07-05,Generative AI for CAD Automation: Leveraging Large Language Models for 3D Modelling,Sumit Kumar,4,"""memory retrieval""#6"
+2508.00911,v1,2025-07-29,2025-07-29,Mitigating the Carbon Footprint of Chatbots as Consumers,Boris Ruf,2,"""conversational memory""#13"
+2508.04664,v2,2025-08-06,2025-09-27,Sculptor: Empowering LLMs with Cognitive Agency via Active Context Management,Mo Li,6,"""context management""#8"
+2508.05238,v1,2025-08-07,2025-08-07,Driver Assistant: Persuading Drivers to Adjust Secondary Tasks Using Large Language Models,Wei Xiang,7,takeover#4
+2508.05289,v1,2025-08-07,2025-08-07,RLHF Fine-Tuning of LLMs for Alignment with Implicit User Feedback in Conversational Recommenders,Zhongheng Yang,6,"""conversation state""#7"
+2508.08501,v3,2025-08-11,2026-05-16,GVGAI-LLM: Evaluating Large Language Model Agents with Infinite Games,Yuchen Li,6,compaction#3
+2508.10703,v3,2025-08-14,2026-04-02,GenOM: Ontology Matching with Description Generation and Large Language Model,Yiping Song,3,interoperability#20
+2508.11126,v2,2025-08-15,2025-09-15,"AI Agentic Programming: A Survey of Techniques, Challenges, and Opportunities",Huanting Wang,5,"""context management""#4"
+2508.12854,v1,2025-08-18,2025-08-18,E3RG: Building Explicit Emotion-driven Empathetic Response Generation System with Multimodal Large Language Model,Ronghao Lin,8,"""memory retrieval""#8"
+2508.13423,v2,2025-08-19,2025-10-14,AdaptJobRec: Enhancing Conversational Career Recommendation through an LLM-Powered Agentic System,Qixin Wang,14,"""chat history""#25"
+2508.21204,v2,2025-08-28,2025-10-29,"Fuzzy, Symbolic, and Contextual: Enhancing LLM Instruction via Cognitive Scaffolding",Vanessa Figueiredo,1,"""conversational memory""#8"
+2509.00105,v2,2025-08-28,2026-01-15,AdaptCache: KV Cache Native Storage Hierarchy for Low-Delay and High-Quality Language Model Serving,Shaoting Feng,11,"""chat history""#17"
+2509.00761,v5,2025-08-31,2026-11-05,L-MARS: Legal Multi-Agent System with Agentic Search and Citation-Faithfulness Audit,Boqin Yuan,2,"""cross-provider""#24"
+2509.03540,v3,2025-08-31,2026-05-03,Improving Factuality in LLMs via Inference-Time Knowledge Graph Construction,Shanglin Wu,4,"""memory retrieval""#23"
+2509.12973,v1,2025-09-16,2025-09-16,Evaluating Large Language Models for Code Translation: Effects of Prompt Language and Prompt Design,Aamer Aljagthami,5,interoperability#19
+2509.13753,v1,2025-09-17,2025-09-17,ST-LINK: Spatially-Aware Large Language Models for Spatio-Temporal Forecasting,Hyotaek Jeon,4,"""memory retrieval""#4"
+2509.17486,v1,2025-09-22,2025-09-22,AttnComp: Attention-Guided Adaptive Context Compression for Retrieval-Augmented Generation,Lvzhou Luo,3,"""context compression""#21"
+2509.19783,v1,2025-09-24,2025-09-24,"Agentic Metacognition: Designing a ""Self-Aware"" Low-Code Agent for Failure Prediction and Human Handoff",Jiexi Xu,1,handoff#26
+2509.21862,v3,2025-09-26,2026-06-15,"Shachi: A Modular, Controllable Framework for LLM-Based Agent-Based Modeling of Emergent Collective Behavior",So Kuroki,6,"""memory transfer""#12"
+2509.22019,v1,2025-09-26,2025-09-26,EgoInstruct: An Egocentric Video Dataset of Face-to-face Instructional Interactions with Multi-modal LLM Benchmarking,Yuki Sakai,4,"""conversation state""#16"
+2509.24160,v1,2025-09-29,2025-09-29,Memory Transfer Planning: LLM-driven Context-Aware Code Adaptation for Robot Manipulation,Tomoyuki Kagaya,9,"""memory transfer""#2"
+2509.26340,v1,2025-09-30,2025-09-30,Memory-Driven Self-Improvement for Decision Making with Large Language Models,Xue Yan,7,compaction#25
+2510.00615,v3,2025-10-01,2026-06-01,ACON: Optimizing Context Compression for Long-horizon LLM Agents,Minki Kang,8,"""context compression""#27"
+2510.01863,v1,2025-10-02,2025-10-02,Microscaling Floating Point Formats for Large Language Models,Marco Cococcioni,3,compaction#12
+2510.04391,v5,2025-10-05,2026-07-01,Psychological Imagination Networks Show Cross-Population Centrality and Clustering Alignment in Humans That Large Language Models Fail to Replicate,Saurabh Ranjan,2,"""conversational memory""#4"
+2510.06727,v1,2025-10-08,2025-10-08,Scaling LLM Multi-turn RL with End-to-end Summarization-based Context Management,Miao Lu,7,"""context management""#13"
+2510.07614,v1,2025-10-08,2025-10-08,Traceability and Accountability in Role-Specialized Multi-Agent LLM Pipelines,Amine Barrak,1,handoff#13
+2510.08203,v1,2025-10-09,2025-10-09,Memory Retrieval and Consolidation in Large Language Models through Function Tokens,Shaohua Zhang,3,"""memory retrieval""#1"
+2510.08601,v1,2025-10-07,2025-10-07,"Mnemosyne: An Unsupervised, Human-Inspired Long-Term Memory Architecture for Edge-Based LLMs",Aneesh Jonelagadda,4,"""long-term memory""#27"
+2510.08907,v4,2025-10-10,2026-03-11,Autoencoding-Free Context Compression for LLMs via Contextual Semantic Anchors,Xin Liu,10,"""context compression""#17"
+2510.11967,v1,2025-10-13,2025-10-13,Scaling Long-Horizon LLM Agent via Context-Folding,Weiwei Sun,7,"""context management""#24"
+2510.14629,v1,2025-10-16,2025-10-16,MR.Rec: Synergizing Memory and Reasoning for Personalized Recommendation Assistant with LLMs,Jiani Huang,4,"""memory retrieval""#20"
+2510.21861,v2,2025-10-23,2025-11-05,The Mirror Loop: Recursive Non-Convergence in Generative Reasoning Systems,Bentley DeVilling,1,"""cross-provider""#25"
+2510.23893,v1,2025-10-27,2025-10-27,Evaluating the effectiveness of LLM-based interoperability,Rodrigo Falcão,5,interoperability#3
+2510.24819,v2,2025-10-28,2026-07-17,A Roadmap for Tamed Interactions with Large Language Models,Vincenzo Scotti,6,"""context management""#10"
+2510.26023,v2,2025-10-29,2025-11-14,Large Language Model-assisted Autonomous Vehicle Recovery from Immobilization,Zhipeng Bao,2,takeover#5
+2510.27246,v2,2025-10-31,2026-02-21,Beyond a Million Tokens: Benchmarking and Enhancing Long-Term Memory in LLMs,Mohammad Tavakoli,6,"""long-term memory""#20"
+2511.03641,v1,2025-11-05,2025-11-05,Watermarking Large Language Models in Europe: Interpreting the AI Act in Light of Technology,Thomas Souverain,1,interoperability#16
+2511.05867,v3,2025-11-08,2026-01-22,Can LLM Infer Risk Information From MCP Server System Logs?,Jiayi Fu,3,"""chat history""#14"
+2511.07230,v1,2025-11-10,2025-11-10,Discourse Graph Guided Document Translation with Large Language Models,Viet-Thanh Pham,4,"""memory retrieval""#15"
+2511.07585,v1,2025-11-10,2025-11-10,LLM Output Drift: Cross-Provider Validation & Mitigation for Financial Workflows,Raffi Khatchadourian,2,"""cross-provider""#2"
+2511.08128,v1,2025-11-11,2025-11-11,Sentence-Anchored Gist Compression for Long-Context LLMs,Dmitrii Tarasov,3,"""context compression""#19"
+2511.08484,v2,2025-11-11,2026-04-27,Patching LLM Like Software: A Lightweight Method for Improving Safety Policy in Large Language Models,Huzaifa Arif,6,compaction#5
+2511.14694,v1,2025-11-18,2025-11-18,Near-Lossless Model Compression Enables Longer Context Inference in DNA Large Language Models,Rui Zhu,5,"""context compression""#24"
+2511.17129,v2,2025-11-21,2025-12-24,Learning to Compress: Unlocking the Potential of Large Language Models for Text Representation,Yeqin Zhang,7,"""context compression""#12"
+2511.17208,v2,2025-11-21,2025-12-11,A Simple Yet Strong Baseline for Long-Term Conversational Memory of LLM Agents,Sizhe Zhou,2,"""conversational memory""#22"
+2511.17506,v1,2025-10-02,2025-10-02,AURA: Adaptive Unified Reasoning and Automation with LLM-Guided MARL for NextG Cellular Networks,Narjes Nourzad,3,handoff#16
+2511.17637,v1,2025-11-19,2025-11-19,PocketLLM: Ultimate Compression of Large Language Models via Meta Networks,Ye Tian,5,compaction#18
+2511.20799,v1,2025-11-25,2025-11-25,Memories Retrieved from Many Paths: A Multi-Prefix Framework for Robust Detection of Training Data Leakage in Large Language Models,Trung Cuong Dang,2,"""memory retrieval""#19"
+2511.22599,v2,2025-11-27,2026-04-08,DisCEdge: Distributed Context Management for Large Language Models at the Edge,Mohammadreza Malekabbasi,3,"""context management""#3"
+2512.07011,v2,2025-12-07,2026-09-29,Block Sparse Flash Attention,Daniel Ohayon,6,"""memory transfer""#19"
+2512.10398,v6,2025-12-11,2026-02-03,Confucius Code Agent: Scalable Agent Scaffolding for Real-World Codebases,Sherman Wong,11,"""context management""#16"
+2512.13494,v2,2025-12-15,2026-10-27,SkipCat: Rank-Maximized Low-Rank Compression of Large Language Models via Shared Projection and Block Skipping,Yu-Chen Lu,8,"""memory transfer""#4"
+2512.13914,v1,2025-12-15,2025-12-15,Context Branching for LLM Conversations: A Version Control Approach to Exploratory Programming,Bhargav Chickmagalur Nanjundappa,2,"""conversation state""#5"
+2512.14118,v1,2025-12-16,2025-12-16,CogMem: A Cognitive Memory Architecture for Sustained Multi-Turn Reasoning in Large Language Models,Yiran Zhang,4,"""long-term memory""#30"
+2512.20237,v2,2025-12-23,2026-11-06,Knowing What is Missing: Efficient Conversational Memory via Explicit Evidence-Gap Tracking,Xingbo Du,5,"""conversational memory""#19"
+2512.24526,v1,2025-12-31,2025-12-31,Generative AI-enhanced Sector-based Investment Portfolio Construction,Alina Voronina,5,"""cross-provider""#9"
+2601.01885,v3,2026-01-05,2026-07-23,Agentic Memory: Learning Unified Long-Term and Short-Term Memory Management for Large Language Model Agents,Yi Yu,7,"""long-term memory""#25"
+2601.03285,v1,2026-01-02,2026-01-02,Feedback Indices to Evaluate LLM Responses to Rebuttals for Multiple Choice Type Questions,Justin C. Dunlap,3,"""chat history""#10"
+2601.03515,v1,2026-01-07,2026-01-07,Mem-Gallery: Benchmarking Multimodal Long-Term Conversational Memory for MLLM Agents,Yuanchen Bei,10,"""conversational memory""#16"
+2601.03543,v1,2026-01-07,2026-01-07,EvolMem: A Cognitive-Driven Benchmark for Multi-Session Dialogue Memory,Ye Shen,9,"""conversational memory""#14"
+2601.04443,v2,2026-01-07,2026-01-28,Large Language Models for Detecting Cyberattacks on Smart Grid Protective Relays,Ahmad Mohammad Saber,6,compaction#29
+2601.05445,v1,2026-01-09,2026-01-09,Knowledge-Driven Multi-Turn Jailbreaking on Large Language Models,Songze Li,5,"""conversation state""#3"
+2601.05578,v1,2026-01-09,2026-01-09,Reinforcement Learning of Large Language Models for Interpretable Credit Card Fraud Detection,Cooper Lin,10,takeover#6
+2601.07978,v5,2026-01-12,2026-09-03,Cost and Accuracy of Long-Term Memory in Distributed Multi-Agent Systems Based on Large Language Models,Benedict Wolff,2,"""long-term memory""#21"
+2601.07994,v5,2026-01-12,2026-06-08,DYCP: Dynamic Context Pruning for Long-Form Dialogue with LLMs,Nayoung Choi,3,"""context management""#17"
+2601.11369,v2,2026-01-16,2026-01-20,Institutional AI: Governing LLM Collusion in Multi-Agent Cournot Markets via Public Governance Graphs,Marcantonio Bracale Syrnikov,9,"""cross-provider""#19"
+2601.11969,v2,2026-01-17,2026-01-24,MemoryRewardBench: Benchmarking Reward Models for Long-Term Memory Management in Large Language Models,Zecheng Tang,10,"""long-term memory""#7"
+2601.16536,v2,2026-01-23,2026-03-03,W4A16 Mixed-Precision Matrix Multiplication on Decoupled Architecture: Kernel Design and Memory Bottleneck Analysis for Ascend NPUs,Yuanhong He,5,"""memory transfer""#8"
+2601.16621,v1,2026-01-23,2026-01-23,How Does Personalized Memory Shape LLM Behavior? Benchmarking Rational Preference Utilization in Personalized Assistants,Xueyang Feng,5,"""personal memory""#4"
+2601.16746,v4,2026-01-23,2026-05-07,SWE-Pruner: Self-Adaptive Context Pruning for Coding Agents,Yuhang Wang,10,"""context compression""#14"
+2601.17887,v2,2026-01-25,2026-05-17,When Personalization Legitimizes Risks: Uncovering Safety Vulnerabilities in Personalized Dialogue Agents,Jiahe Guo,11,"""personal memory""#30"
+2601.20282,v1,2026-01-28,2026-01-28,Memory Retrieval in Transformers: Insights from The Encoding Specificity Principle,Viet Hung Dinh,4,"""memory retrieval""#28"
+2601.20911,v1,2026-01-28,2026-01-28,Non-Markov Multi-Round Conversational Image Generation with History-Conditioned MLLMs,Haochen Zhang,11,"""chat history""#30"
+2602.00015,v1,2026-01-12,2026-01-12,G-MemLLM: Gated Latent Memory Augmentation for Long-Context Reasoning in Large Language Models,Xun Xu,1,"""context compression""#18"
+2602.00364,v4,2026-01-30,2026-05-15,"""Someone Hid It"": Query-Agnostic Black-Box Attacks on LLM-Based Retrieval",Jiate Li,11,"""memory retrieval""#30"
+2602.00665,v4,2026-01-31,2026-07-31,Can Small Language Models Handle Context-Summarized Multi-Turn Customer-Service QA? A Synthetic Data-Driven Comparative Evaluation,Lakshan Cooray,3,"""conversation state""#14"
+2602.01146,v2,2026-02-01,2026-06-02,PersistBench: When Should Long-Term Memories Be Forgotten by LLMs?,Sidharth Pulipaka,6,"""long-term memory""#4"
+2602.01558,v1,2026-02-02,2026-02-02,How Implicit Bias Accumulates and Propagates in LLM Long-term Memory,Yiming Ma,9,"""long-term memory""#11"
+2602.01778,v1,2026-02-02,2026-02-02,Data Distribution Matters: A Data-Centric Perspective on Context Compression for Large Language Model,Kangtao Lv,10,"""context compression""#7"
+2602.02964,v1,2026-02-03,2026-02-03,Testing Framework Migration with Large Language Models,Altino Alves,3,interoperability#10
+2602.07778,v1,2026-02-08,2026-02-08,Attn-GS: Attention-Guided Context Compression for Efficient Personalized LLMs,Shenglai Zeng,13,"""context compression""#9"
+2602.10715,v1,2026-02-11,2026-02-11,Locomo-Plus: Beyond-Factual Cognitive Memory Evaluation Framework for LLM Agents,Yifei Li,9,"""conversational memory""#26"
+2602.11243,v4,2026-02-11,2026-10-01,Evaluating Memory Structure in LLM Agents,Alina Shutova,4,"""long-term memory""#9"
+2602.12962,v1,2026-02-13,2026-02-13,TriGen: NPU Architecture for End-to-End Acceleration of Large Language Models based on SW-HW Co-Design,Jonghun Lee,8,"""memory transfer""#3"
+2602.13862,v2,2026-02-14,2026-02-21,Measuring Self-Rating Bias in LLM-Generated Survey Data: A Semantic Similarity Framework for Independent Scale Mapping,Eduardo Vera Pichardo,1,"""cross-provider""#7"
+2602.15344,v1,2026-02-17,2026-02-17,ER-MIA: Black-Box Adversarial Memory Injection Attacks on Long-Term Memory-Augmented Large Language Models,Mitchell Piehl,5,"""long-term memory""#2"
+2602.18415,v2,2026-02-20,2026-03-22,"AI-Wrapped: Participatory, Privacy-Preserving Measurement of Longitudinal LLM Use In-the-Wild",Cathy Mengying Fang,6,"""chat history""#7"
+2602.24068,v1,2026-02-27,2026-02-27,A Novel Hierarchical Multi-Agent System for Payments Using LLMs,Joon Kiat Chua,3,handoff#20
+2603.01400,v2,2026-03-02,2026-04-09,Token Reduction via Local and Global Contexts Optimization for Efficient Video Large Language Models,Jinlong Li,4,"""context compression""#20"
+2603.02239,v1,2026-02-16,2026-02-16,Engineering Reasoning and Instruction (ERI) Benchmark: A Large Taxonomy-driven Dataset for Foundation Models and Agents,MZ Naser,11,"""cross-provider""#10"
+2603.03111,v1,2026-03-03,2026-03-03,Evaluating Performance Drift from Model Switching in Multi-Turn LLM Systems,Raad Khraishi,4,"""cross-provider""#18"
+2603.03379,v2,2026-03-03,2026-06-21,MemSifter: Offloading LLM Memory Retrieval via Outcome-Driven Proxy Reasoning,Jiejun Tan,6,"""memory retrieval""#12"
+2603.06358,v1,2026-03-06,2026-03-06,A Scalable Benchmark for Repository-Oriented Long-Horizon Conversational Context Management,Yang Liu,5,"""context management""#19"
+2603.07824,v1,2026-03-08,2026-03-08,Reasoning Knowledge-Gap in Drone Planning via LLM-based Active Elicitation,Zeyu Fang,8,takeover#12
+2603.07997,v1,2026-03-09,2026-03-09,CMMR-VLN: Vision-and-Language Navigation via Continual Multimodal Memory Retrieval,Haozhou Li,5,"""memory retrieval""#22"
+2603.09297,v1,2026-03-10,2026-03-10,TA-Mem: Tool-Augmented Autonomous Memory Retrieval for LLM in Long-Term Conversational QA,Mengwei Yuan,7,"""memory retrieval""#10"
+2603.14212,v1,2026-03-15,2026-03-15,Memory as Asset: From Agent-centric to Human-centric Memory Management,Yanqi Pan,3,"""personal memory""#19"
+2603.15599,v1,2026-03-16,2026-03-16,SmartSearch: How Ranking Beats Structure for Conversational Memory Retrieval,Jesper Derehag,3,"""conversational memory""#18"
+2603.19289,v1,2026-03-09,2026-03-09,Speculating Experts Accelerates Inference for Mixture-of-Experts,Vivan Madan,5,"""memory transfer""#13"
+2603.19733,v1,2026-03-20,2026-03-20,PoC: Performance-oriented Context Compression for Large Language Models via Performance Prediction,Runsong Zhao,11,"""context compression""#3"
+2603.23231,v2,2026-03-24,2026-05-17,PERMA: Benchmarking Personalized Memory Agents via Event-Driven Preference and Realistic Task Environments,Shuochen Liu,14,"""personal memory""#29"
+2603.23234,v2,2026-03-24,2026-05-28,MemCollab: Cross-Model Memory Collaboration via Contrastive Trajectory Distillation,Yurui Chang,4,"""memory transfer""#20"
+2603.24324,v4,2026-03-25,2026-05-31,Large Language Model Guided Incentive Aware Reward Design for Cooperative Multi-Agent Reinforcement Learning,Dogan Urgun,2,handoff#9
+2603.27490,v1,2026-03-29,2026-03-29,AgentSwing: Adaptive Parallel Context Management Routing for Long-Horizon Web Agents,Zhaopeng Feng,19,"""context management""#22"
+2603.29062,v1,2026-03-30,2026-03-30,CivicShield: A Cross-Domain Defense-in-Depth Framework for Securing Government-Facing AI Chatbots Against Multi-Turn Adversarial Attacks,KrishnaSaiReddy Patil,1,"""conversation state""#22"
+2603.29093,v3,2026-03-31,2026-08-31,APEX-EM: Non-Parametric Online Learning for Autonomous Agents via Structured Procedural-Episodic Experience Replay,Pratyay Banerjee,3,"""memory transfer""#25"
+2603.29193,v1,2026-03-31,2026-03-31,Developing Adaptive Context Compression Techniques for Large Language Models (LLMs) in Long-Running Interactions,Payal Fofadiya,2,"""long-term memory""#8; ""context compression""#1"
+2603.29252,v1,2026-03-31,2026-03-31,Scaling the Long Video Understanding of Multimodal Large Language Models via Visual Memory Mechanism,Tao Chen,8,"""memory transfer""#7"
+2604.02431,v1,2026-04-02,2026-04-02,SelRoute: Query-Type-Aware Routing for Long-Term Conversational Memory Retrieval,Matthew McKee,1,"""conversational memory""#20"
+2604.06204,v1,2026-03-15,2026-03-15,SensorPersona: An LLM-Empowered System for Continual Persona Extraction from Longitudinal Mobile Sensor Streams,Bufang Yang,6,"""chat history""#13"
+2604.07659,v1,2026-04-08,2026-04-08,Efficient and Effective Internal Memory Retrieval for LLM-Based Healthcare Prediction,Mingchen Li,4,"""memory retrieval""#27"
+2604.08782,v3,2026-04-09,2026-06-01,MT-OSC: Path for LLMs that Get Lost in Multi-Turn Conversation,Jyotika Singh,9,"""chat history""#5"
+2604.09360,v1,2026-04-10,2026-04-10,LLM-Rosetta: A Hub-and-Spoke Intermediate Representation for Cross-Provider LLM API Translation,Peng Ding,1,"""cross-provider""#3"
+2604.10842,v3,2026-04-12,2026-06-07,Resilient Write: A Six-Layer Durable Write Surface for LLM Coding Agents,Justice Owusu Agyemang,5,handoff#2
+2604.12179,v1,2026-04-14,2026-04-14,AgenticAI-DialogGen: Topic-Guided Conversation Generation for Fine-Tuning and Evaluating Short- and Long-Term Memories of LLMs,Manoj Madushanka Perera,4,"""long-term memory""#24"
+2604.13725,v1,2026-04-15,2026-04-15,On the Effectiveness of Context Compression for Repository-Level Tasks: An Empirical Investigation,Jia Feng,7,"""context compression""#25"
+2604.14004,v1,2026-04-15,2026-04-15,Memory Transfer Learning: How Memories are Transferred Across Domains in Coding Agents,Kangsan Kim,6,"""memory transfer""#1"
+2604.14158,v1,2026-03-23,2026-03-23,MemGround: Long-Term Memory Evaluation Kit for Large Language Models in Gamified Scenarios,Yihang Ding,8,"""long-term memory""#16"
+2604.14362,v1,2026-04-15,2026-04-15,APEX-MEM: Agentic Semi-Structured Memory with Temporal Reasoning for Long-Term Conversational AI,Pratyay Banerjee,5,"""conversational memory""#27"
+2604.15588,v1,2026-04-16,2026-04-16,"""Excuse me, may I say something..."" CoLabScience, A Proactive AI Assistant for Biomedical Discovery and LLM-Expert Collaborations",Yang Wu,5,"""conversational memory""#10"
+2604.16909,v2,2026-04-18,2026-04-26,"PRISM: Probing Reasoning, Instruction, and Source Memory in LLM Hallucinations",Yuhe Wu,9,"""memory retrieval""#21"
+2604.19785,v2,2026-03-31,2026-05-04,Can LLMs Infer Conversational Agent Users' Personality Traits from Chat History?,Derya Cögendez,3,"""chat history""#20"
+2604.21229,v1,2026-04-23,2026-04-23,EngramaBench: Evaluating Long-Term Conversational Memory with Structured Graph Retrieval,Julian Acuna,1,"""conversational memory""#15"
+2604.22747,v1,2026-04-24,2026-04-24,"Code for All: Educational Applications of the ""Vibe Coding"" Hackathon in Programming Education across All Skill Levels",Ashley J. Chen,5,"""chat history""#26"
+2604.22937,v1,2026-04-24,2026-04-24,AutoPyVerifier: Learning Compact Executable Verifiers for Large Language Model Outputs,Pouya Pezeshkpour,2,compaction#9
+2604.27003,v1,2026-04-29,2026-04-29,When Continual Learning Moves to Memory: A Study of Experience Reuse in LLM Agents,Qisheng Hu,3,"""memory transfer""#14"
+2604.27283,v1,2026-04-30,2026-04-30,Learning When to Remember: Risk-Sensitive Contextual Bandits for Abstention-Aware Memory Retrieval in LLM-Based Coding Agents,Mehmet Iscan,1,"""memory retrieval""#2"
+2605.01386,v2,2026-05-02,2026-06-02,MemORAI: Memory Organization and Retrieval via Adaptive Graph Intelligence for LLM Conversational Agents,Hung Pham Van,7,"""memory retrieval""#24"
+2605.01567,v1,2026-05-02,2026-05-02,Feedback-Normalized Developer Memory for Reinforcement-Learning Coding Agents: A Safety-Gated MCP Architecture,Mehmet Iscan,1,interoperability#6
+2605.03884,v1,2026-05-05,2026-05-05,QKVShare: Quantized KV-Cache Handoff for Multi-Agent On-Device LLMs,Pratik Honavar,2,handoff#17
+2605.04050,v1,2026-02-14,2026-02-14,LCM: Lossless Context Management,Clint Ehrlich,2,"""context management""#7"
+2605.05138,v2,2026-05-06,2026-06-06,Executable World Models for ARC-AGI-3 in the Era of Coding Agents,Sergey Rodionov,1,"""conversation state""#4"
+2605.06365,v1,2026-05-07,2026-05-07,From Agent Loops to Deterministic Graphs: Execution Lineage for Reproducible AI-Native Work,Josh Rosen,2,"""conversation state""#21"
+2605.06527,v1,2026-05-07,2026-05-07,STALE: Can LLM Agents Know When Their Memories Are No Longer Valid?,Hanxiang Chao,5,"""personal memory""#14"
+2605.08468,v1,2026-05-08,2026-05-08,"PYTHALAB-MERA: Validation-Grounded Memory, Retrieval, and Acceptance Control for Frozen-LLM Coding Agents",Mehmet Iscan,1,"""memory retrieval""#7"
+2605.16874,v1,2026-05-16,2026-05-16,Reasoning Can Be Restored by Correcting a Few Decision Tokens,Changshuo Shen,5,takeover#20
+2605.17304,v1,2026-05-17,2026-05-17,"Compress the Context, Keep the Commitments: A Formal Framework for Verifiable LLM Context Compression",Natalia Trukhina,2,"""chat history""#27"
+2605.18067,v1,2026-05-18,2026-05-18,PPAI: Enabling Personalized LLM Agent Interoperability for Collaborative Edge Intelligence,Zile Wang,7,interoperability#25
+2605.19627,v1,2026-05-19,2026-05-19,How Helpful is LLM Assistance in Network Operations? A Case Study at a Large Demonstration Network,Ryo Nakamura,2,"""chat history""#11"
+2605.20170,v2,2026-05-19,2026-07-22,KoRe: Compact Knowledge Representations for Large Language Models,Davide Cavicchini,3,compaction#2
+2605.20819,v2,2026-05-20,2026-06-09,DynaMate2: runtime registration of expert-defined tools for agentic scientific workflow automation,Orlando A. Mendible-Barreto,4,"""conversation state""#13"
+2605.22238,v1,2026-05-21,2026-05-21,"Evaluating Large Language Models as Live Strategic Agents: Provider Performance, Hybrid Decomposition, and Operational Gaps in Timed Risk Play",H. C. Ekne,1,"""cross-provider""#5"
+2605.22333,v1,2026-05-21,2026-05-21,A First Measurement Study on Authentication Security in Real-World Remote MCP Servers,Huijun Zhou,6,takeover#15
+2605.23071,v2,2026-05-21,2026-06-27,The Efficiency Frontier: A Unified Framework for Cost-Performance Optimization in LLM Context Management,Binqi Shen,5,"""context management""#9"
+2605.23175,v2,2026-05-22,2026-10-20,Robust LLM Watermarking with Minimal Semantic Distortion for IP Protection,Kieu Dang,5,"""cross-provider""#6"
+2605.25430,v2,2026-05-25,2026-09-25,CODESKILL: Learning Self-Evolving Skills for Coding Agents,Yanzhou Li,5,compaction#11
+2605.25535,v1,2026-05-25,2026-05-25,Personalize-then-Store: Benchmarking and Learning Personalized Memory for Long-horizon Agents,Yeonjun In,5,"""personal memory""#8"
+2605.26144,v4,2026-05-22,2026-09-29,VISTA: An End-to-End Benchmark for Visual Spec-to-Web-App Coding Agents,JunJia Guo,7,handoff#7
+2605.27559,v1,2026-05-26,2026-05-26,Detection Without Correction: A Two-Parameter Decomposition of Multi-Stage LLM Pipelines,Prashanti Nilayam,3,"""cross-provider""#16"
+2605.28009,v2,2026-05-27,2026-09-30,MemGuard: Preventing Memory Contamination in Long-Term Memory-Augmented Large Language Models,Hyeonjeong Ha,10,"""long-term memory""#19"
+2605.29874,v2,2026-05-28,2026-06-14,Evolutionary Dynamics of Cooperation in Next-Generation LLM Agent Systems: A Cross-Provider Empirical Extension,Francisco León Zúñiga Bolívar,1,"""cross-provider""#8"
+2605.30087,v1,2026-05-28,2026-05-28,Selective QA over Conflicting Multi-Source Personal Memory: A Diagnostic Testbed and Method Comparison,Tiancheng Yang,3,"""personal memory""#18"
+2606.02875,v2,2026-06-01,2026-08-30,Handoff Debt: The Rediscovery Cost When Coding Agents Take Over Interrupted Tasks,Dipesh KC,2,handoff#1; takeover#3
+2606.04442,v1,2026-06-03,2026-06-03,MemoryDocDataSet: A Benchmark for Joint Conversational Memory and Long Document Reasoning,Qiyang Xie,7,"""conversational memory""#23"
+2606.09932,v1,2026-06-07,2026-06-07,When RL Fails after SFT: Rejuvenating Model Plasticity for Robust SFT-to-RL Handoff,Runze Liu,5,handoff#30
+2606.10694,v1,2026-06-09,2026-06-09,REAL: A Reasoning-Enhanced Graph Framework for Long-Term Memory Management of LLMs,Keer Lu,6,"""long-term memory""#22; ""conversational memory""#12"
+2606.13685,v1,2026-04-23,2026-04-23,The Coin Flip Judge? Reliability and Bias in LLM-as-a-Judge Evaluation,Abel Yagubyan,1,"""cross-provider""#12"
+2606.15609,v1,2026-06-14,2026-06-14,FragFuse: Bypassing Access Control of Large Language Model Agents via Memory-Based Query Fragmentation and Fusion,Zixin Rao,8,"""memory retrieval""#26"
+2606.18068,v1,2026-06-16,2026-06-16,Agentic AI-based Framework for Mitigating Premature Diagnostic Handoff and Silent Hallucination in Healthcare Applications,Divyansh Srivastava,4,handoff#27
+2606.19319,v2,2026-06-17,2026-08-31,"Data Intelligence Agents: Interpreting, Modeling, and Querying Enterprise Data via Autonomous Coding Agents",Anoushka Vyas,4,handoff#12
+2606.20911,v1,2026-06-18,2026-06-18,Latent Personal Memory: Represent personal memory as dynamic soft prompts,Debrup Das,6,"""personal memory""#1"
+2606.22030,v2,2026-06-20,2026-07-16,When Does Belief-Based Agent Memory Help? Reliability-Conditional Updating and Provenance-Capped Poisoning Defense,Pranav Singh,1,"""conversational memory""#30"
+2606.23283,v2,2026-06-22,2026-10-26,Towards Root Memory: Benchmarking and Enhancing Implicit Logical Memory Retrieval for Personalized LLMs,Hongxun Ding,7,"""memory retrieval""#13"
+2606.23752,v1,2026-06-22,2026-06-22,"ESAA-Conversational: An Event-Sourced Memory Layer for Continuity, Handoff, and Curation Across Heterogeneous LLM Coding Agents",Elzo Brito dos Santos Filho,1,"""conversation state""#2; ""conversational memory""#2; handoff#4"
+2606.23797,v1,2026-06-22,2026-06-22,From Task-Guided Conversational Graphs to Goal-Oriented Dialogue Runtimes,Mariano Garralda-Barrio,1,"""chat history""#22"
+2606.25705,v1,2026-06-24,2026-06-24,GUI agent: Guided Exploration of User-Sensitive Screens,Aradhana Nayak,4,takeover#16
+2606.26105,v1,2026-05-01,2026-05-01,Context Recycling for Long-Horizon LLM Inference,Derek Thomas,1,"""memory retrieval""#29"
+2606.27103,v1,2026-06-25,2026-06-25,The Riddle Riddle: Testing Flexible Reasoning in Large Language Models and Humans,Bella Fascendini,4,"""memory retrieval""#11"
+2607.00481,v2,2026-07-01,2026-11-04,Beyond the Prompt: Jailbreaking Function-Calling LLMs via Simulated Moderation Traces,Junlong Liu,4,"""conversation state""#6"
+2607.01248,v1,2026-06-02,2026-06-02,"A Practice Auditing Framework for Large Language Model Use: Collective Empiricism, Pseudo-Rational Cognition, and Governance of AI-Generated Content",Yang Zhao,3,"""memory retrieval""#17"
+2607.02911,v1,2026-07-03,2026-07-03,CoACT: Action-Preserving Observation Compression for Coding Agents,Haorui Chen,4,compaction#8
+2607.03377,v1,2026-07-03,2026-07-03,Spectral Signatures of Large Language Models,Zhuoying Zhang,7,compaction#23
+2607.03691,v2,2026-07-04,2026-07-20,Don't Blame the Large Language Model: How Agent Harness Evolution Shapes Coding Agent Quality,Oussama Ben Sghaier,4,"""context management""#2"
+2607.05410,v1,2026-06-10,2026-06-10,CANONIC: Governance Is Compilation,Dexter Hadley,1,"""cross-provider""#20"
+2607.09403,v1,2026-07-10,2026-07-10,Fictional Worldbuilding: Multi-Agent LLM Collaboration with Hierarchical Context Compression and Iterative Review,Jingbo Chen,5,"""context compression""#15"
+2607.12195,v1,2026-07-13,2026-07-13,Comparing Semantic Navigation in Humans and Large Language Models using Natural Language Processing,Gabriel Paris-Colombo,3,"""memory retrieval""#9"
+2607.14659,v1,2026-07-16,2026-07-16,LLM-Driven Approach to Modeling Tool Interoperability in Automotive Domain,Nenad Petrovic,4,interoperability#18
+2607.15899,v1,2026-07-17,2026-07-17,ContinuityBench: A Benchmark and Systems Study of Stateful Failover in Multi-Provider LLM Routing,Vishal Pandey,2,"""conversation state""#12"
+2607.18039,v1,2026-07-20,2026-07-20,Evidence-in-the-Loop: Trace-Driven Optimization for Customer-Service LLM Agents,Chunming Wu,10,"""conversational memory""#17; handoff#29"
+2607.20064,v3,2026-07-22,2026-10-12,PRO-LONG: Programmatic Memory Enables Long-Horizon Reasoning,Alexis Fox,4,"""context management""#29"
+2607.20327,v1,2026-07-22,2026-07-22,PyroDash: Cost-Efficient Token-Level Small-Large Language Model Collaborative Inference,Niqi Lyu,7,handoff#3
+2607.20860,v1,2026-07-23,2026-07-23,Which Model Is Actually Serving You? IRIS: Budgeted Black-Box Auditing of Model Substitution and Routing Dilution in LLM Gateways,Yuewei Zhang,3,"""cross-provider""#22"
+2607.21340,v2,2026-07-23,2026-07-25,Capital Markets LLM Reliability Score (CM-LRS): From Plausible to Bankable,Prerit Ahuja,1,takeover#10
+2607.21672,v1,2026-07-23,2026-07-23,Pixels for Programs? A Cross-Provider Case Study of Input-Token Accounting for Source Code as Text and Images,Ronak Bhalgami,1,"""cross-provider""#17"
+2607.22917,v2,2026-07-24,2026-07-30,"Agent Team Work Zone: An Automated, Persistent Workspace for Long-Lived Claude Code Agent Teams",Shouren Wang,1,compaction#28
+2607.23002,v1,2026-07-25,2026-07-25,Adversarial Test-Hardening for AI-Written Code: An Instrument Autopsy and a Pre-Registered Causal Estimate of the Critic Loop,Jeff Otterson,1,"""cross-provider""#26"
+2607.23884,v1,2026-07-26,2026-07-26,A Comparative Study of MCP and A2A for Inter-Agent Coordination in LLM-Based Systems,Ionut Predoaia,5,"""conversation state""#19"
+2607.23927,v1,2026-07-27,2026-07-27,Reality Monitoring in Large Language Models: Self-Knowledge That Transforms with Conversation Memory,Saurabh Ranjan,3,"""conversational memory""#3"
+2607.24512,v1,2026-07-27,2026-07-27,"Making Mathematical Knowledge Explainable, Accessible and Interoperable Through Large Language Model Integration",Jan Range,3,interoperability#13
+2607.28430,v1,2026-07-30,2026-07-30,AgentRadio: Passive Awareness for Long-Horizon Multi-Agent Collaboration,Xinxing Ren,7,handoff#21
+2608.01347,v6,2026-08-02,2026-09-10,"Prompt-Induced Waste in Coding Agents: Reasoning, Effort, Harness Design, and End-to-End Cost",Sarel Weinberger,2,"""context management""#26"
+2608.03297,v1,2026-08-04,2026-08-04,Distractor-Aware Truncation: Disentangling Context-Length Effects from Signal Loss in Long-Context LLM Benchmarks,Mohsen Arjmandi,1,"""cross-provider""#28"
+2608.03659,v1,2026-08-04,2026-08-04,How Closely Do LLM Reviews Align with Human Peer Review?,Abraham Camelo-Guerrero,2,"""cross-provider""#4"
+2608.04095,v1,2026-08-04,2026-08-04,"FinPerMA: A Theory-Informed, Event-Grounded Personalized-Memory Benchmark for LLM Agents",Ben Wang,5,"""personal memory""#2"
+2608.04804,v1,2026-08-05,2026-08-05,Scrouting: Cost-Aware Routing of Coding Agents by Scouting the Repository First,Ishaan Bhola,3,handoff#28
+2608.05651,v1,2026-08-06,2026-08-06,"Relay, Don't Route: Adaptive Population Handoff for Cost-Efficient LLM-Driven Evolution",Sichun Luo,9,handoff#8
+2608.12522,v1,2026-08-12,2026-08-12,$\varepsilon$-MemEvo: Adaptive Cross-Task Memory Transfer for LLM Program Evolution,Aofan Liu,3,"""memory transfer""#9"
+2608.13921,v1,2026-08-14,2026-08-14,When Personal Memory Has No Single Answer: Evaluating LLM Agents under Irreducible Conflict,Lu Yang,5,"""personal memory""#15"
+2608.16168,v1,2026-08-17,2026-08-17,QUMem: Personalized Memory for Query-Conditioned User-State Inference in LLM Agents,Heng Wang,7,"""personal memory""#12"
+2608.16447,v2,2026-08-17,2026-08-24,HaReCAP: Habitual-action Grounding for Recursive Large Language Model Agents,Shen Liu,5,"""context management""#27"
+2608.17393,v1,2026-08-18,2026-08-18,LEGO-RL: Harness-Native Reinforcement Learning for Coding Agents,Yiming Du,12,compaction#19
+2608.20394,v2,2026-07-01,2026-11-10,A Factorial Ablation of a Speech-to-SFT Pipeline: Differential Effects on Data Quality and Downstream Transfer,Wonsup Shin,2,"""cross-provider""#21"
+2608.22767,v1,2026-08-24,2026-08-24,The Retriever Should Remember: Experience-Amortized Reranking for Long-Term Agent Memory,Qi Feng,3,"""conversational memory""#21"
+2608.23158,v1,2026-08-24,2026-08-24,LLMCrater: Lifecycle-Aware FAIR Metadata Generation using Large Language Models,Dani Termaat,4,interoperability#26
+2608.24188,v1,2026-08-25,2026-08-25,Paritok-4B: Intent-Conditioned Context Compression for Coding Agents,Jiayu Shi,2,"""context compression""#10"
+2608.24358,v1,2026-08-25,2026-08-25,The Handoff Tax: Continuing Non-Native Trajectories in LLM Agents,Roy Ganz,4,handoff#6
+2608.24569,v2,2026-08-25,2026-10-13,"When ""Must"" Becomes ""Maybe"": Erosion of Workflow Constraints in LLM Agent Handoffs",Yiheng Sun,6,handoff#10
+2608.24920,v1,2026-08-13,2026-08-13,Semantic Variability of Replies Across LLMs: Implications for Designing Conversation-Based Assessment,Jiangang Hao,1,"""chat history""#15"
+2608.25277,v1,2026-08-26,2026-08-26,Routed Graph Handoff: Adaptive Format Selection for Multi-Agent LLM Delegation,Pratyay Banerjee,2,handoff#22
+2608.25655,v2,2026-08-26,2026-09-29,Reconstructing the Right Episode: Evaluating Interleaved Conversational Memory Beyond Long Context,Zhexi Feng,4,"""conversational memory""#7; ""personal memory""#10"
+2608.27809,v1,2026-08-28,2026-08-28,LINE Conversation History Retrieval for Personal Memory RAG: Evaluating Search Representations and Hybrid Retrieval,Akito Hattori,1,"""personal memory""#17"
+2608.29028,v1,2026-08-29,2026-08-29,Facts Without Rules: Boundary Metadata Collapse in Multi-Agent LLM Handoffs,Yian Wang,4,handoff#15
+2608.30701,v1,2026-08-31,2026-08-31,A Phased Workflow for Operating LLM-Based Coding Agents,Ante Kapetanovic,4,"""context management""#1"
+2608.31057,v1,2026-08-31,2026-08-31,Measure Before You Manage: Evaluating Agent Working Memory in Coding Agents,Le Chen,9,"""context management""#18"
+2609.01834,v1,2026-09-01,2026-09-01,Architecting Conversational Data Systems for Stateless LLM APIs: The Hydration Proxy Pattern,Joseph Axisa,1,"""conversation state""#18"
+2609.05563,v1,2026-09-03,2026-09-03,"Look Before You Prompt, and After: Scaffolding Human-AI Collaboration in Software Tutorial Creation",Avinash Bhat,3,"""chat history""#28"
+2609.07093,v2,2026-09-07,2026-09-14,Where to Look and What to Use: Retrieve-Localize-Generate for Long-Term Conversational Memory Question Answering,Yifan Wang,12,"""conversational memory""#9"
+2609.08558,v1,2026-09-08,2026-09-08,Personalizing LLM Agent Memory Using Biometrics,Yanhong Qian,7,"""personal memory""#21"
+2609.08599,v1,2026-09-08,2026-09-08,"Graph-Based Personalized Memory for LLM Agents: Representation, Evolution, Retrieval, and Evaluation",Dac Duy Anh Nguyen,4,"""personal memory""#3"
+2609.09664,v2,2026-09-09,2026-09-23,PRAGMA: Evaluating Personalized Guidance with Memory Alignment in Lifelong Conversations,Hyojeong Yu,5,"""conversational memory""#28"
+2609.18526,v3,2026-09-16,2026-10-29,The Illusion of Local Privacy: Confidentiality Boundary Failures in Consumer LLM Serving Systems,Youssef Hamdi Zafan Ibrahim,3,"""conversation state""#8"
+2609.19059,v1,2026-08-25,2026-08-25,MIRAGE: How Conversation State Shapes Historical Evidence Use in Multimodal Personal Agents,Yu Liu,8,"""conversation state""#11"
+2609.20804,v1,2026-09-17,2026-09-17,An Empirical Study of Harness Design for Coding Agents,Run-Ze Fan,9,"""context management""#6"
+2609.21940,v1,2026-09-18,2026-09-18,AutoViewMem: Self-Configuring Orthogonal Views for Conversational Long-Term Memory,Zijie Cao,10,"""conversational memory""#29"
+2609.22114,v1,2026-08-19,2026-08-19,An Empirical Cost Attribution of Context-Compression Gateways in Multi-Turn Coding Agents,Luzhuo Chen,2,"""context compression""#6"
+2609.23042,v1,2026-09-19,2026-09-19,Secrets That Survive Everything: Runtime Credential Exposure in Production Web Applications,Hemanth Gorijala,1,takeover#22
+2609.29445,v1,2026-09-24,2026-09-24,Two Emojis of Difference: What Multilingual Affective Generation Benchmarks Actually Measure,Fardeen Sadab,2,"""cross-provider""#27"
+2609.31262,v1,2026-09-25,2026-09-25,Deduplication-while-Training: A Resilient Paradigm for Privacy-Preserving Cross-Client Deduplication in Federated Learning,Rongxi Wang,6,takeover#18
+2609.31354,v1,2026-09-25,2026-09-25,Mutable Transcripts: Mitigating Context Pollution through Editable Conversation State,Dan Barry,2,"""conversation state""#9"
+2609.31622,v1,2026-07-31,2026-07-31,"The Multi-Lab Enterprise: Governance, FinOps, and Telemetry Challenges of Multi-Model AI Adoption",Fabricio F. Costa,1,"""cross-provider""#23"
+2609.34017,v1,2026-09-27,2026-09-27,Maat: Independent Deterministic Contract-Based Governance for Multi-Agent LLM Workflows,Uliana Elina,1,handoff#18
+2609.34039,v1,2026-09-28,2026-09-28,Large Language Models for Structured Clinical Data Analysis: Dual-Agent Grounding and Validation,Erfan D. Dehkalani,6,"""cross-provider""#11"
+2609.36570,v1,2026-09-29,2026-09-29,CounterSteer: Suppressing Indirect Prompt Injection with Activation Steering,Mark Russinovich,1,takeover#23
+2609.36976,v2,2026-09-29,2026-10-13,AMU:Admission and Memory Update for Personalized Conversations---Structured Memory with SLM Guided Control,Tao Hwang,2,"""personal memory""#26"
+2610.05369,v1,2026-10-04,2026-10-04,AutoDP-LLM: Automating Data Pre-processing for Intrusion Detection Systems using Large Language Models,Bao-Phong Nguyen,10,compaction#27
+2610.06069,v1,2026-10-05,2026-10-05,"Attention Tax, Handoff Tax: A Stylised Model of When Multi-Agent LLM Systems Help",Akshit Anchan,2,handoff#23
+2610.07727,v1,2026-10-06,2026-10-06,HiPLEX: Hierarchical Policy Factorization for Full Duplex Speech Language Models,Kyudan Jung,8,takeover#21
+2610.08951,v1,2026-10-06,2026-10-06,ASPIRE: Agentic Safety & Prompt Injection Red-teaming Engine,Pengfei He,7,"""memory transfer""#21"
+2610.10265,v1,2026-10-07,2026-10-07,"Stale, Misattributed, or Late: Where Personal Memory Fails Before Generation",Haonan Deng,2,"""personal memory""#28"
+2610.10961,v1,2026-10-07,2026-10-07,Cross-Provider Review as a Runtime Contract for Coding Agents: A Controlled Pilot and Fault-Injection Study,Bowen Xu,2,"""cross-provider""#1"
+2610.14000,v1,2026-09-27,2026-09-27,VH-GPO: Verified Handoff for LLM Agent Reinforcement Learning,Haoze Li,5,handoff#5
+2610.15093,v1,2026-10-10,2026-10-10,"TurnCost: Turns, Not Observations: Cache-Aware Loop Engineering for Coding Agents",Pramod Kumar,2,"""context management""#25"
+2610.15292,v1,2026-10-11,2026-10-11,OntoAR-HAR: Ontology-Guided Agentic RAG with Personalized Memory for Human Activity Recognition,Xiangqing Lu,9,"""personal memory""#23"
+2610.15993,v1,2026-10-11,2026-10-11,"Handoff Curves: Initial Selection, Later Handoff, and Supervision Targets in Multi-turn LLM Routing",Daniel Matos,3,handoff#14
+2610.21165,v1,2026-10-15,2026-10-15,From Long Context to Selective Memory:A Survey of Memory-Centric Compression for Large Language Models,Chaogui Gou,1,"""context compression""#22"
+2610.21347,v1,2026-10-15,2026-10-15,Emotion Is Not External Knowledge: Internal Attention Signals for Affective State Reasoning,Wenqiu Tang,5,"""conversation state""#15"
+2610.21390,v3,2026-10-15,2026-11-06,PriorityFEC: Deadline-Aware Streaming FEC for KV-Cache Handoff in Edge Multi-Agent Systems,Han Shen,5,handoff#25
+2610.21405,v1,2026-10-15,2026-10-15,MemCut: Every Secret Leaves a Trail in the Long-Term Memory of LLM Agents,Cheng Zhang,4,"""long-term memory""#26"
+2610.21893,v1,2026-10-15,2026-10-15,GACC-Bench: Benchmarking Goal-Adaptive Context Compression Ability across Large Language Models,Weiting Liu,10,"""context compression""#5"
+2610.23559,v1,2026-10-16,2026-10-16,"An Interactive GraphRAG Workspace for Reifying, Auditing, and Steering Conversational AI Memories",Munshi Md Arafat Hussain,3,"""chat history""#23"
+2610.24623,v1,2026-10-17,2026-10-17,Narratives Mislead: An Empirical Study of How LLMs Misjudge CVSS Severity in Bug Bounty Reports,Ruitao Feng,3,takeover#11
+2610.25064,v1,2026-10-18,2026-10-18,One Skill Takes Over: Clashing Agent Skills and a One-File Fix,Parsa Razmara,3,takeover#13
+2610.26840,v1,2026-10-19,2026-10-19,LatComm: Reusable Context Compression for Latent Communication between Large Language Models,Huawei Lin,4,"""context compression""#8"
+2610.28586,v1,2026-10-20,2026-10-20,"Capable Teacher, Myopic Scorer: Reward-Free Teacher Repair for Agentic On-Policy Distillation",Shu Zhao,2,takeover#17
+2610.29869,v1,2026-10-21,2026-10-21,Compaction Laundering: Provenance Destruction in Context-Compacting Coding Agents,Arshan Dabirsiaghi,1,compaction#14
+2610.31014,v2,2026-10-22,2026-10-23,CARL: Chat Assisted Reinforcement Learning,Sanjiv Das,5,compaction#1
+2610.31096,v2,2026-10-22,2026-10-23,GeoAgent: Contract-Constrained LLM Agents for Seismic Data Processing,Zhilong Fang,7,takeover#8
+2610.31710,v2,2026-10-22,2026-10-28,Compact-Bench: Measuring What Context Compaction Costs Long-Horizon Coding Agents,Ruopei Sun,5,compaction#15
+2610.31895,v2,2026-10-22,2026-10-27,Knowing When to Stop: The Evidence-Action Gap in Coding Agents,Tianyu Chen,6,handoff#11
+2610.35349,v1,2026-10-26,2026-10-26,MarkovSim: an LLM Agent Harness with Bounded Context for Long-Horizon Computational Simulation,Yeui-Lung Lei,3,"""context management""#21"
+2610.41521,v1,2026-10-30,2026-10-30,KITE: Retrieval as a Decision Procedure for Long-Term Conversational Memory,Feng Li,8,"""conversational memory""#24"
+2611.01077,v2,2026-10-31,2026-11-08,Multi-Turn Semantic Caching for Low-Cost LLM Serving,Baran Atalar,4,"""conversation state""#10"
+2611.02017,v1,2026-11-01,2026-11-01,Switch-SWE: Do Coding Agents Hold Focus When Switching Between Unfinished Tasks?,Shuochen Chang,10,"""context management""#20"
+2611.02338,v1,2026-11-02,2026-11-02,MemShift: Separating Detection from Repair in LLM-Derived Personal Memory,Zichuan Xu,5,"""personal memory""#16"
+2611.03705,v1,2026-10-30,2026-10-30,A Compact Formula-Aware Spreadsheet Abstraction for Large Language Models,Tie Cheng,1,compaction#7
+2611.04090,v1,2026-11-03,2026-11-03,Swapping the Judge Changes the Ranking: A Preregistered Study of Cross-Provider Replication in LLM-Judged System Comparisons,Sangdo Han,2,"""cross-provider""#14"
+2611.04091,v1,2026-11-03,2026-11-03,"Same Rule, Different Verdicts: Rubric Language and Clause Structure in LLM Judges for Korean Support Dialogues",Sangdo Han,2,"""cross-provider""#13"
+2611.05124,v1,2026-11-03,2026-11-03,The Right Source Is Not Enough: Understanding History Interference in Speech-LLM Memory,HongJin Song,14,"""conversational memory""#25"
+2611.06049,v1,2026-11-04,2026-11-04,Reglos: A Self-Evolving Personal Memory Agent with Recursive Self-Improvement,Sen Yang,4,"""personal memory""#11"
+2611.07307,v1,2026-11-05,2026-11-05,Take It From Here: Evaluating Coding Agents On Project Takeover,Dingxian Wang,12,takeover#2
+2611.07483,v1,2026-11-05,2026-11-05,Signed but Not Safe: Requirement Integrity in Multi-Agent LLM Handoffs,Xiaobo Chen,4,handoff#19
+2611.07820,v1,2026-11-05,2026-11-05,Axis-LoRA: Probing and Adapting Embedding Models for Personal-Memory Retrieval,Dohoon Kim,5,"""personal memory""#20"
+2611.11509,v1,2026-11-08,2026-11-08,"Review the Episodes, Refine the Lessons: Simple Memory Evolution for Embodied Agents",Yifei Yao,8,"""memory transfer""#18"
+2611.13426,v1,2026-11-10,2026-11-10,BioMem: Agentic Memory for Biomedical LLM Agents,Mingchen Li,5,"""conversational memory""#5"
+2611.15006,v1,2026-11-11,2026-11-11,EvoX: Rethinking the Agent Harness as a Runtime Policy,Haoyang Zhang,6,"""cross-provider""#15"
+2611.16384,v1,2026-11-12,2026-11-12,Beyond Compressing Everything: Contrastive Memory Learning for Selective Context Compression,Sikui Zhang,12,"""context compression""#26"
+2611.16409,v1,2026-11-12,2026-11-12,Experience-Handoff Reinforcement Learning for Recursive Self-Improvement,Doyoung Kim,4,handoff#24
