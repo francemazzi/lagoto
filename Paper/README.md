@@ -98,7 +98,7 @@ Nella ricognizione iniziale, Codex documenta ripresa e compattazione dei thread 
 | [*Beyond Memory*, arXiv v1, 2026](https://arxiv.org/abs/2607.24759v1) | Propone un wiki mantenuto dal modello come base per lavoro di conoscenza con più persone, agenti e domini. Usarlo come esempio di base di conoscenza a pagine collegate. |
 | [*ReFind*, arXiv v2, 2026](https://arxiv.org/abs/2608.12888v2) | Confronta la ricerca sull’archivio grezzo delle conversazioni con la memoria strutturata. Usarlo come riferimento per la condizione senza struttura. |
 
-Le quattro letture aggiunte nella v0.2 sono state esaminate solo dall’abstract.
+Le quattro letture aggiunte nella v0.2 sono state lette per intero il 16 novembre, con un solo revisore automatico. Le schede e le correzioni rispetto agli abstract sono nelle [letture integrali](letture/README.md).
 
 La ricerca già raccolta in Lagoto fornisce altre letture da verificare durante il pilota. Le prove e i criteri di integrazione sono nella roadmap. [Ricerca di Lagoto](../docs/research.md) · [Roadmap di Paper](ROADMAP.md)
 

@@ -4,6 +4,8 @@
 
 Questa nota risponde a una domanda: quali lavori scientifici hanno già affrontato un obiettivo simile al nostro, cioè trasferire e riusare contesto di lavoro e memoria personale passando da un sistema LLM a un altro. Non è la revisione prevista dal protocollo: è la prima esplorazione che serve a calibrarlo. [Protocollo](README.md) · [Roadmap](ROADMAP.md)
 
+> **Aggiornamento del 16 novembre 2026.** I lavori più vicini sono stati letti per intero. Alcune affermazioni di questa pagina, ricavate dagli abstract, vanno corrette o ridimensionate: vedi [letture integrali](letture/README.md).
+
 ## Esito in breve
 
 - **Il tema esiste ed è recentissimo.** Quasi tutti i lavori più vicini sono preprint usciti fra marzo e novembre 2026. Non ho verificato se abbiano una sede con revisione tra pari.

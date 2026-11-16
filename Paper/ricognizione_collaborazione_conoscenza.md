@@ -9,6 +9,8 @@ Questa nota estende la [prima ricognizione](ricognizione_letteratura.md) a due t
 
 Entrambi valgono anche fuori dal coding.
 
+> **Aggiornamento del 16 novembre 2026.** I lavori più vicini sono stati letti per intero. Alcune affermazioni di questa pagina, ricavate dagli abstract, vanno corrette o ridimensionate: vedi [letture integrali](letture/README.md).
+
 ## Esito in breve
 
 - **Il tema A è molto studiato dal 2025, ma quasi sempre in una forma diversa dalla nostra.** La maggior parte dei lavori coordina agenti dello stesso sistema, che rispondono a una sola persona. Gli studi con più persone e più agenti sono pochi e recenti, e dicono che il caso è difficile: le squadre di agenti personali rendono peggio di un unico agente che serve tutti.
