@@ -3,9 +3,9 @@
 > Collegare integrazioni → scegliere un modello disponibile → lavorare → cambiare modello conservando lo stato → consegnare su GitHub.
 
 **Versione:** 0.4 — 6 ottobre 2026.
-**Destinazione:** SwiftUI, macOS 15+, Apple Silicon; local-first. Beta prevista: v0.1.0, DMG firmato/notarizzato e prerelease GitHub. Seconda milestone v0.2.0 “Cowork”: squadre di agenti, registro ACP e messaggi fra conversazioni, con la stessa app nativa.
+**Destinazione:** SwiftUI, macOS 15+, Apple Silicon; local-first. Beta prevista: v0.1.0, DMG firmato/notarizzato e prerelease GitHub. Dopo la v0.1.0: milestone «Contesto di progetto» (lavagna condivisa e base di conoscenza per progetto), requisiti da scrivere; la milestone Cowork è sospesa ([decisione 0004](docs/decisions/0004-posizionamento-contesto-di-progetto.md)).
 **Stato:** implementazione avviata. Spike nativo e prove parziali disponibili; nessuna fase chiusa. [Stato ed evidenze](docs/evidence/implementation-2026-10-05.md).
-**Documentazione:** [indice](docs/README.md) · [ADR harness](docs/adr/0001-runtime-and-adapters.md) · [ADR app nativa](docs/adr/0002-native-macos.md) · [ADR Cowork](docs/adr/0003-cowork.md) · [ricerca](docs/research.md).
+**Documentazione:** [indice](docs/README.md) · [registro delle decisioni](docs/decisions/README.md) · [posizionamento](docs/decisions/0004-posizionamento-contesto-di-progetto.md) · [ADR harness](docs/decisions/0001-runtime-and-adapters.md) · [ADR app nativa](docs/decisions/0002-native-macos.md) · [ADR Cowork](docs/decisions/0003-cowork.md) · [ricerca](docs/research.md).
 
 ## 1. Risultato atteso
 
@@ -13,20 +13,20 @@ Configuro i miei provider e modelli, vedo il budget disponibile oggi, aggiungo l
 
 La batteria pianificata è il budget di oggi: il residuo del ciclo viene distribuito sui giorni fino al rinnovo, con riserva iniziale del 10%. Quote reali del provider e stime personali restano distinte. Non si garantisce una capacità mensile che il piano non espone. [Formula, esempi e casi limite](docs/daily-battery.md).
 
-Con la milestone Cowork affido un task a una squadra: un Leader, Claude Code o Codex a mia scelta, propone i compagni, li creo dopo conferma, lavorano in parallelo su worktree separati e si coordinano con una mailbox e una lavagna dei task. Ogni modello mostra la propria batteria in percentuale e in alto nell’app compare la media delle batterie dei profili abilitati.
+Dopo la v0.1.0 il contesto del lavoro appartiene al progetto, non al singolo strumento: il Context Pack è un formato aperto leggibile anche da agenti avviati fuori da Lagoto; persone con ruoli diversi restano allineate su una lavagna di progetto e su una base di conoscenza alimentata da importazioni selettive di conversazioni da più assistenti, anche per lavoro che non è coding. Tutto su file versionati, senza server né account di Lagoto. [Decisione 0004](docs/decisions/0004-posizionamento-contesto-di-progetto.md). Ogni modello mostra la propria batteria in percentuale e in alto nell’app compare la media delle batterie dei profili abilitati.
 
 ## 2. Decisioni di prodotto e architettura
 
 - Tre aree: **Progetti**, **Integrazioni**, **Modelli disponibili**. Nessun livello workspace; ogni progetto contiene uno o più repository e task persistenti. [UX](docs/product-ux.md).
 - Codex e Claude Code tramite percorsi ufficiali; Qwen cloud, Kimi API e Ollama tramite Qwen Code SDK dietro un adapter sostituibile. Cursor ACP è obbligatorio per la prima beta. Nessuna compatibilità universale presunta. [Integrazioni](docs/integrations.md).
-- Lagoto possiede task, permessi, budget, checkpoint e passaggi. Il loop di inferenza resta all’harness; nessun planner interno di Lagoto. La squadra di [ADR 0003](docs/adr/0003-cowork.md) è coordinamento fra harness tramite strumenti di squadra con conferma umana: entra nella milestone v0.2.0 (P13–P16) e non modifica il perimetro della v0.1.0. [Architettura](docs/architecture.md).
+- Lagoto possiede task, permessi, budget, checkpoint e passaggi. Il loop di inferenza resta all’harness; nessun planner interno di Lagoto. La squadra di [ADR 0003](docs/decisions/0003-cowork.md) è coordinamento fra harness tramite strumenti di squadra con conferma umana: la milestone P13–P16 è sospesa dalla [decisione 0004](docs/decisions/0004-posizionamento-contesto-di-progetto.md) e non modifica il perimetro della v0.1.0. [Architettura](docs/architecture.md).
 - Architettura Cowork presa da AionUi e AionCore e realizzata in SwiftUI e TypeScript: organizzazione della UI (P02.7–P02.8), media della batteria (P09.10), registro ACP configurabile (P13), motore di squadra con Leader e massimo tre compagni (P14), messaggi fra conversazioni (P15), UI squadra (P16). Nessun Electron, nessun server HTTP di Lagoto: il server MCP di squadra ascolta su socket Unix privato. Riferimenti ai sorgenti in §6.
 - Un solo writer per insieme di worktree, cessazione verificata prima del passaggio. Archivio e Context Pack sono distinti; il recupero minimo funziona senza LLM. [Memoria e handoff](docs/memory-handoff.md).
 - Quote condivise per account/prodotto, registro idempotente e nessuna somma di unità incompatibili. Tutti i giorni, fuso iniziale Europe/Rome. Allo 0%: stop sicuro, checkpoint e scelta di altro modello o deroga; nessun cambio automatico.
 - GitHub esistente riconosciuto quando univoco. In assenza, proposta privata pronta e clic “Crea e collega” per inizializzazione/commit selettivo/creazione/primo push. Consegne successive esplicite. [GitHub](docs/github.md).
 - Credenziali gestite da Lagoto nel Keychain; login nativi nei tool ufficiali. Nessun segreto in SQLite, log o pacchetti di contesto. Nessun acquisto, fallback a pagamento, force push o cambio account implicito.
 
-Stack approvato: Swift/SwiftUI con AppKit dove serve; coordinatore TypeScript su Node incluso; SQLite con better-sqlite3, writer unico e artefatti per hash. IPC JSON-RPC versionato su stdin/stdout privato; contratti Swift Codable e TypeScript sulle stesse fixture. Nessun server HTTP o account Lagoto. [ADR 0002](docs/adr/0002-native-macos.md) aggiorna lo stack e conserva la scelta degli adapter di ADR 0001. [ADR 0003](docs/adr/0003-cowork.md) conferma lo stack, esclude Electron e server HTTP, e aggiunge squadra, registro ACP e messaggi fra conversazioni.
+Stack approvato: Swift/SwiftUI con AppKit dove serve; coordinatore TypeScript su Node incluso; SQLite con better-sqlite3, writer unico e artefatti per hash. IPC JSON-RPC versionato su stdin/stdout privato; contratti Swift Codable e TypeScript sulle stesse fixture. Nessun server HTTP o account Lagoto. [ADR 0002](docs/decisions/0002-native-macos.md) aggiorna lo stack e conserva la scelta degli adapter di ADR 0001. [ADR 0003](docs/decisions/0003-cowork.md) conferma lo stack, esclude Electron e server HTTP, e aggiunge squadra, registro ACP e messaggi fra conversazioni.
 
 ## 3. Ordine, dipendenze e criteri di chiusura
 
@@ -56,7 +56,9 @@ La UI può procedere con fixture dopo P01; le prove pure di memoria possono proc
 
 **Prima beta completa:** tutti i gate P00–P12, con Codex, Claude Code, Qwen cloud, Kimi API, Ollama e Cursor verificati. Il collegamento iniziale GitHub arriva in P03, le consegne successive in P11. Un rilascio parziale deve dichiarare esplicitamente il perimetro ridotto, senza chiamarlo completamento di tutti gli obiettivi.
 
-**Milestone Cowork v0.2.0:** gate P13–P16 dopo la v0.1.0. I requisiti P02.7, P02.8 e P09.10 appartengono alla v0.1.0 perché riguardano la UI e la batteria già in costruzione; squadra, registro ACP e messaggi fra conversazioni restano nella v0.2.0.
+**Milestone Cowork (P13–P16): sospesa** dal 7 dicembre 2026 con la [decisione 0004](docs/decisions/0004-posizionamento-contesto-di-progetto.md); i requisiti restano qui come ipotesi da rivalutare. I requisiti P02.7, P02.8 e P09.10 appartengono alla v0.1.0 e restano validi.
+
+**Milestone «Contesto di progetto»:** segue la v0.1.0. Formato aperto del Context Pack, lavagna, base di conoscenza e importazione selettiva; requisiti e gate da scrivere ([Q3](docs/decisions/questioni-aperte.md)).
 
 ## P00 — Fattibilità e decisioni bloccanti
 
@@ -242,6 +244,8 @@ La UI può procedere con fixture dopo P01; le prove pure di memoria possono proc
 
 ## P13 — Registro ACP e adapter generico
 
+> Sospesa con P14–P16 dalla [decisione 0004](docs/decisions/0004-posizionamento-contesto-di-progetto.md).
+
 **Dipende da:** P06 e P10. Milestone v0.2.0. Generalizza il percorso Cursor di P10 secondo il registro di AionCore.
 
 - [ ] **P13.1 — Registro.** Tabella `agent_backends` popolata da `runtime/acp-registry.json`: identificativo, nome, comando, argomenti, identificativi di modalità per backend, capacità MCP dichiarate, versione minima verificata. Voci iniziali: Gemini CLI `--experimental-acp`, Qwen Code `--acp`, Goose `acp`, Kimi `acp`, OpenCode `acp`, Copilot `--acp --stdio`, Droid `exec --output-format acp`, Hermes `acp`; bridge npm bloccati in un lockfile. **P13-I01:** le differenze fra backend sono righe di configurazione; aggiungere una voce non richiede codice, a eccezione dei tre trasporti nativi.
@@ -304,7 +308,7 @@ La fixture principale resta un progetto sintetico con tre repository indipendent
 
 ## 5. Fuori dal primo MVP
 
-Cloud sync, multiutenza, billing di Lagoto, marketplace, IDE completo, scheduler remoto, routing autonomo a pagamento, importazione indiscriminata delle chat storiche, squadre senza conferma umana o oltre tre compagni e memorie vettoriali generiche. Nessun controllo presunto di agenti avviati fuori dall’app. Di AionUi non si riprendono hub delle estensioni, canali chat, cron, pet, assistenti Office, WebUI remota, app mobile, motore interno `aionrs`, Electron e server HTTP.
+Cloud sync, multiutenza con account o server di Lagoto, billing di Lagoto, marketplace, IDE completo, scheduler remoto, routing autonomo a pagamento, importazione indiscriminata delle chat storiche (l’importazione selettiva entra con la milestone «Contesto di progetto», [decisione 0004](docs/decisions/0004-posizionamento-contesto-di-progetto.md)), squadre senza conferma umana o oltre tre compagni e memorie vettoriali generiche. Nessun controllo presunto di agenti avviati fuori dall’app. Di AionUi non si riprendono hub delle estensioni, canali chat, cron, pet, assistenti Office, WebUI remota, app mobile, motore interno `aionrs`, Electron e server HTTP.
 
 Possibili estensioni dopo misure reali: Kimi Code nativo, Grok multi-agent, altri server locali, GitHub Enterprise, recupero semantico mirato, squadre più ampie e ulteriori sistemi operativi. Richiedono decisione e prove proprie. [Paper e limiti sperimentali](docs/research.md) guidano gli esperimenti, non certificano il prodotto.
 

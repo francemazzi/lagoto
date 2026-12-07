@@ -4,7 +4,7 @@
 
 ## Responsabilità
 
-Lagoto è il coordinatore locale dello stato del lavoro. Gli harness gestiscono inferenza e strumenti; Lagoto possiede task, autorizzazioni applicabili, registro dei consumi, checkpoint, verifiche e passaggi. La [decisione ADR 0001](adr/0001-runtime-and-adapters.md) sceglie adapter nativi Codex/Claude Code e Qwen Code SDK per cloud API e locale.
+Lagoto è il coordinatore locale dello stato del lavoro. Gli harness gestiscono inferenza e strumenti; Lagoto possiede task, autorizzazioni applicabili, registro dei consumi, checkpoint, verifiche e passaggi. La [decisione ADR 0001](decisions/0001-runtime-and-adapters.md) sceglie adapter nativi Codex/Claude Code e Qwen Code SDK per cloud API e locale.
 
 ```mermaid
 flowchart TD
@@ -34,7 +34,7 @@ Il diagramma rappresenta componenti pianificati. Le frecce verso servizi cloud n
 | Processi | Supervisor, stdio strutturato | Identità di processo oltre il solo PID; figli osservabili |
 | Verifiche | Vitest, XCTest e XCUITest | Gate con prove native e smoke reali distinti |
 
-La scelta SwiftUI e better-sqlite3 è registrata in [ADR 0002](adr/0002-native-macos.md). Firma, notarizzazione e test su macOS 15 restano gate del pacchetto distribuito.
+La scelta SwiftUI e better-sqlite3 è registrata in [ADR 0002](decisions/0002-native-macos.md). Firma, notarizzazione e test su macOS 15 restano gate del pacchetto distribuito.
 
 Nessun server HTTP di Lagoto in ascolto nel percorso iniziale. Ollama rimane un servizio separato. Nessun account Lagoto, cloud sync, Redis, vector database o framework di orchestration obbligatorio nell’MVP.
 

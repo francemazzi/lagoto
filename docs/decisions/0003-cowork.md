@@ -4,6 +4,8 @@
 **Stato:** approvata dall’utente; requisiti in ROADMAP.md P02.7, P02.8, P09.10 e P13–P16; prove da produrre nei relativi gate.
 **Ambito:** app personale macOS. Conferma ADR 0001 (harness sostituibili) e ADR 0002 (app nativa), che restano validi.
 
+Aggiornamento del 7 dicembre 2026: la [decisione 0004](0004-posizionamento-contesto-di-progetto.md) sospende la parte di squadra, registro ACP e messaggi fra conversazioni (P13–P16), che diventa un'ipotesi da rivalutare. I requisiti già entrati nella v0.1.0 (P02.7, P02.8, P09.10) restano validi.
+
 ## Contesto
 
 AionUi (`iOfficeAI/AionUi`, 2.2.2) e AionCore (`iOfficeAI/AionCore`, 0.2.2) sono stati analizzati il 6 ottobre 2026. La loro comunicazione non usa A2A: la UI parla con il core in HTTP e WebSocket; il core guida Claude Code con `stream-json`, Codex con `app-server` e ogni altro agente con ACP, Agent Client Protocol di Zed, su stdio; gli agenti di una squadra si coordinano tramite un server MCP interno con mailbox e lavagna dei task, più una CLI di fallback. Lagoto usa già gli stessi tre trasporti verso gli agenti.
