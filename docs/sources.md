@@ -1,6 +1,6 @@
 # Fonti tecniche
 
-**Data di consultazione di tutte le voci:** 28 settembre 2026, durante l’analisi e la preparazione di questa documentazione. Sono fonti primarie dei produttori o dei protocolli. Sono pagine vive, non versioni software certificate. Prima dell’implementazione, fissare versione, licenza e capacità nella [matrice](compatibility.md).
+Le voci T01–T26 sono state consultate il 28 settembre 2026. Le fonti del contesto condiviso riportano la propria data di consultazione. La documentazione primaria di produttori e protocolli descrive le superfici disponibili. La [matrice](compatibility.md) registra le versioni e le capacità provate in Lagoto.
 
 Le fonti scientifiche hanno schede e versioni separate in [Ricerca](research.md). Le valutazioni di architettura e i parametri della batteria sono scelte di Lagoto, non risultati attribuiti ai produttori.
 
@@ -50,6 +50,23 @@ La guida specifica e le schede generali possono presentare capability differenti
 | T24 | [GitHub CLI auth login](https://cli.github.com/manual/gh_auth_login) | Login ufficiale, credential store e possibile fallback in chiaro |
 | T25 | [GitHub CLI repo view](https://cli.github.com/manual/gh_repo_view) | Identificazione del repository remoto |
 | T26 | [GitHub CLI repo create](https://cli.github.com/manual/gh_repo_create) | Creazione privata da sorgente locale e primo push |
+
+## Contesto condiviso e nodo autogestito
+
+Consultazione del 10 dicembre 2026 per le proposte [0005](decisions/0005-contesto-condiviso-tra-chat-e-agenti.md) e [0006](decisions/0006-nodo-autogestito-e-wiki-esportabile.md). I percorsi di terzi descrivono le loro implementazioni. I criteri per l’evidenza di Lagoto sono nella [matrice di scambio](integrations.md#scambio-di-contesto-con-altri-agenti).
+
+| ID | Fonte | Capacità descritta |
+| --- | --- | --- |
+| T27 | [MCP, strumenti](https://modelcontextprotocol.io/specification/latest/server/tools) | Lettura e aggiornamenti strutturati tramite strumenti con uno schema |
+| T28 | [Codex, hook](https://learn.chatgpt.com/docs/hooks#stop) · [Codex, connessioni remote](https://learn.chatgpt.com/docs/remote-connections) | Evento di fine turno e prosecuzione dal telefono su un host raggiungibile |
+| T29 | [ChatGPT, MCP personalizzati](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) · [OpenAI, MCP Events](https://developers.openai.com/plugins/build/mcp-events) · [S.space, agenti esterni](https://s.space/docs/other-agents) | Invocazione di strumenti e sottoscrizione a eventi del connettore nelle superfici OpenAI supportate. Collegamento a stanze descritto da S.space |
+| T30 | [Grok Bot, MCP](https://docs.grok.com/grok-bot/mcp) · [Grok Bot, routine](https://docs.grok.com/grok-bot/routine-triggers) | Strumenti MCP e avvio di routine tramite trigger documentati |
+| T31 | [Meta, connettori Muse](https://www.meta.com/en-gb/help/superintelligence/1687253048996149/) · [AgentMsgr, connettore Muse](https://agentmsgr.com/docs/mcp/) | Connettori personalizzati e controllo periodico documentato da un integratore |
+| T32 | [Instinct](https://instinct.com/) · [Termini](https://instinct.com/terms) · [Agent Tincan](https://github.com/mvanhorn/agent-tincan) | Canale di messaggistica, condizioni di utilizzo e percorso sperimentale di attivazione descritto da un integratore |
+| T33 | [T3 Code, guida](https://github.com/pingdotgg/t3code/blob/main/docs/user/README.md) · [T3 Code, agenti esterni](https://github.com/pingdotgg/t3code/blob/main/docs/user/outside-agents.md) | Progetti e chat fra runtime. Accesso ai thread ed eventi per client esterni autorizzati |
+| T34 | [OpenMausBot](https://github.com/xennials-dev/OpenMausBot) | Connettori aggiunti ai bot e MCP `stdio` per accesso autorizzato dall’esterno |
+| T35 | [Obsidian, dati locali](https://obsidian.md/help/data-storage) · [Headless Sync](https://obsidian.md/help/sync/headless) | Vault Markdown e sincronizzazione continua facoltativa senza app desktop |
+| T36 | [Docker Compose](https://docs.docker.com/compose/install/) · [Docker, build multipiattaforma](https://docs.docker.com/build/building/multi-platform/) | Esecuzione autogestita e obiettivi Linux `amd64` e `arm64` |
 
 ## Regola per aggiornare le fonti
 

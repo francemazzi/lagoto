@@ -2,8 +2,8 @@
 
 > Collegare integrazioni → scegliere un modello disponibile → lavorare → cambiare modello conservando lo stato → consegnare su GitHub.
 
-**Versione:** 0.4 — 6 ottobre 2026.
-**Destinazione:** SwiftUI, macOS 15+, Apple Silicon; local-first. Beta prevista: v0.1.0, DMG firmato/notarizzato e prerelease GitHub. Dopo la v0.1.0: milestone «Contesto di progetto» (lavagna condivisa e base di conoscenza per progetto), requisiti da scrivere; la milestone Cowork è sospesa ([decisione 0004](docs/decisions/0004-posizionamento-contesto-di-progetto.md)).
+**Versione:** 0.4 — 6 ottobre 2026. **Aggiornamento:** 10 dicembre 2026, tappe proposte per il contesto di progetto.
+**Destinazione:** SwiftUI, macOS 15+, Apple Silicon, local-first. La v0.1.0 prevede un DMG firmato e notarizzato e una prerelease GitHub. Segue la milestone «Contesto di progetto». La milestone Cowork è sospesa. [Decisione 0004](docs/decisions/0004-posizionamento-contesto-di-progetto.md)
 **Stato:** implementazione avviata. Spike nativo e prove parziali disponibili; nessuna fase chiusa. [Stato ed evidenze](docs/evidence/implementation-2026-10-05.md).
 **Documentazione:** [indice](docs/README.md) · [registro delle decisioni](docs/decisions/README.md) · [posizionamento](docs/decisions/0004-posizionamento-contesto-di-progetto.md) · [ADR harness](docs/decisions/0001-runtime-and-adapters.md) · [ADR app nativa](docs/decisions/0002-native-macos.md) · [ADR Cowork](docs/decisions/0003-cowork.md) · [ricerca](docs/research.md).
 
@@ -13,14 +13,16 @@ Configuro i miei provider e modelli, vedo il budget disponibile oggi, aggiungo l
 
 La batteria pianificata è il budget di oggi: il residuo del ciclo viene distribuito sui giorni fino al rinnovo, con riserva iniziale del 10%. Quote reali del provider e stime personali restano distinte. Non si garantisce una capacità mensile che il piano non espone. [Formula, esempi e casi limite](docs/daily-battery.md).
 
-Dopo la v0.1.0 il contesto del lavoro appartiene al progetto, non al singolo strumento: il Context Pack è un formato aperto leggibile anche da agenti avviati fuori da Lagoto; persone con ruoli diversi restano allineate su una lavagna di progetto e su una base di conoscenza alimentata da importazioni selettive di conversazioni da più assistenti, anche per lavoro che non è coding. Tutto su file versionati, senza server né account di Lagoto. [Decisione 0004](docs/decisions/0004-posizionamento-contesto-di-progetto.md). Ogni modello mostra la propria batteria in percentuale e in alto nell’app compare la media delle batterie dei profili abilitati.
+Ogni modello mostra la propria batteria in percentuale e in alto nell’app compare la media delle batterie dei profili abilitati.
+
+Dopo la v0.1.0 il contesto appartiene al progetto. Il Context Pack aperto rende il lavoro riprendibile anche da agenti avviati fuori da Lagoto. La milestone introduce lavagna, base di conoscenza e importazione selettiva su file versionati nella modalità locale approvata. Le tappe proposte aggiungono chat tra agenti, Pensiero libero, pubblicazione della wiki e un nodo autogestito facoltativo. [Decisione 0004](docs/decisions/0004-posizionamento-contesto-di-progetto.md) · [Tappe proposte](#tappe-proposte-per-il-contesto-di-progetto)
 
 ## 2. Decisioni di prodotto e architettura
 
 - Tre aree: **Progetti**, **Integrazioni**, **Modelli disponibili**. Nessun livello workspace; ogni progetto contiene uno o più repository e task persistenti. [UX](docs/product-ux.md).
 - Codex e Claude Code tramite percorsi ufficiali; Qwen cloud, Kimi API e Ollama tramite Qwen Code SDK dietro un adapter sostituibile. Cursor ACP è obbligatorio per la prima beta. Nessuna compatibilità universale presunta. [Integrazioni](docs/integrations.md).
 - Lagoto possiede task, permessi, budget, checkpoint e passaggi. Il loop di inferenza resta all’harness; nessun planner interno di Lagoto. La squadra di [ADR 0003](docs/decisions/0003-cowork.md) è coordinamento fra harness tramite strumenti di squadra con conferma umana: la milestone P13–P16 è sospesa dalla [decisione 0004](docs/decisions/0004-posizionamento-contesto-di-progetto.md) e non modifica il perimetro della v0.1.0. [Architettura](docs/architecture.md).
-- Architettura Cowork presa da AionUi e AionCore e realizzata in SwiftUI e TypeScript: organizzazione della UI (P02.7–P02.8), media della batteria (P09.10), registro ACP configurabile (P13), motore di squadra con Leader e massimo tre compagni (P14), messaggi fra conversazioni (P15), UI squadra (P16). Nessun Electron, nessun server HTTP di Lagoto: il server MCP di squadra ascolta su socket Unix privato. Riferimenti ai sorgenti in §6.
+- Da AionUi e AionCore, la beta adotta l’organizzazione della UI (P02.7–P02.8) e la media della batteria (P09.10). Il disegno storico delle squadre e i riferimenti ai sorgenti sono in [ADR 0003](docs/decisions/0003-cowork.md) e in §6.
 - Un solo writer per insieme di worktree, cessazione verificata prima del passaggio. Archivio e Context Pack sono distinti; il recupero minimo funziona senza LLM. [Memoria e handoff](docs/memory-handoff.md).
 - Quote condivise per account/prodotto, registro idempotente e nessuna somma di unità incompatibili. Tutti i giorni, fuso iniziale Europe/Rome. Allo 0%: stop sicuro, checkpoint e scelta di altro modello o deroga; nessun cambio automatico.
 - GitHub esistente riconosciuto quando univoco. In assenza, proposta privata pronta e clic “Crea e collega” per inizializzazione/commit selettivo/creazione/primo push. Consegne successive esplicite. [GitHub](docs/github.md).
@@ -47,10 +49,10 @@ Gli identificativi P00–P12 sono conservati. I requisiti Pxx.n rimandano a un t
 | P10 | P09 | Cursor ACP e figli osservabili; obbligatorio nella prima beta |
 | P11 | P09, P03, P10 | Revisione, consegne GitHub, export e backup |
 | P12 | P11 e P10 | Affidabilità e rilascio personale |
-| P13 | P06, P10 | Registro ACP configurabile e adapter generico |
-| P14 | P05, P08, P09, P13 | Motore di squadra: Leader, compagni, mailbox, lavagna, server MCP |
-| P15 | P05, P13 | Messaggi fra conversazioni |
-| P16 | P02, P11, P14, P15 | UI squadra, consumi di squadra e rilascio v0.2.0 |
+| P13 | P06, P10 | Sospesa · Registro ACP configurabile e adapter generico |
+| P14 | P05, P08, P09, P13 | Sospesa · Motore di squadra con Leader, compagni, mailbox, lavagna e server MCP |
+| P15 | P05, P13 | Sospesa · Messaggi fra conversazioni |
+| P16 | P02, P11, P14, P15 | Sospesa · UI e consumi di squadra, rilascio Cowork |
 
 La UI può procedere con fixture dopo P01; le prove pure di memoria possono procedere dopo P05. Un gate di integrazione fallito non diventa una capability simulata. Le parti indipendenti possono avanzare, ma il percorso bloccato non può essere dichiarato supportato.
 
@@ -58,7 +60,17 @@ La UI può procedere con fixture dopo P01; le prove pure di memoria possono proc
 
 **Milestone Cowork (P13–P16): sospesa** dal 7 dicembre 2026 con la [decisione 0004](docs/decisions/0004-posizionamento-contesto-di-progetto.md); i requisiti restano qui come ipotesi da rivalutare. I requisiti P02.7, P02.8 e P09.10 appartengono alla v0.1.0 e restano validi.
 
-**Milestone «Contesto di progetto»:** segue la v0.1.0. Formato aperto del Context Pack, lavagna, base di conoscenza e importazione selettiva; requisiti e gate da scrivere ([Q3](docs/decisions/questioni-aperte.md)).
+### Tappe proposte per il contesto di progetto
+
+La milestone «Contesto di progetto» segue la v0.1.0. Le tappe qui descritte sono proposte in [ADR 0005](docs/decisions/0005-contesto-condiviso-tra-chat-e-agenti.md) e [ADR 0006](docs/decisions/0006-nodo-autogestito-e-wiki-esportabile.md). [Q3 — Requisiti della milestone](docs/decisions/questioni-aperte.md#q3--requisiti-della-milestone-contesto-di-progetto) · [Q4 — Nodo autogestito](docs/decisions/questioni-aperte.md#q4--nodo-autogestito-raggiungibile-a-mac-spento)
+
+| Tappa | Risultato proposto | Prova di accettazione futura |
+| --- | --- | --- |
+| Contesto locale e wiki | Chat con obiettivo persistente, Pensiero libero privato, lavagna versionata e pubblicazione Markdown da eventi osservati | Una decisione confermata in una chat Codex abilitata aggiorna `Decisioni.md` senza richiesta di esportazione. Una nuova sessione recupera la stessa revisione. Un’idea di Pensiero libero viene resa disponibile al progetto solo dopo la conferma del singolo passaggio. |
+| Scambio tra agenti | Lettura e aggiornamenti attraverso il contratto condiviso, con deleghe correlate al thread | Grok Bot legge e usa la revisione prodotta da Codex, chiede una verifica a un secondo agente autorizzato e riporta il risultato nel thread originario. Registrare per ogni superficie provata versione, autorizzazioni, direzione, ricezione effettiva e limiti. |
+| Nodo autogestito e accesso mobile | Servizio facoltativo su NAS o altro host compatibile, chat web ed export ripristinabile | A Mac spento un turno da telefono aggiorna il nodo e i file Markdown. Ritentare l’evento dopo un riavvio e verificare una sola nuova revisione. Ripristinare un backup e confrontare stato, storico e permessi. Qualificare separatamente la sincronizzazione con Obsidian sul telefono. |
+
+Per il confronto sul contesto, usare la stessa fixture e lo stesso tokenizer per Context Pack e transcript completo. Registrare token consegnati, revisioni lette, tempo fra evento e pubblicazione e recupero dei fatti richiesti. Verificare anche la consegna tra agenti con accessi diversi, il blocco degli aggiornamenti concorrenti sulla stessa informazione e il recupero dei lavori che aspettano un host offline.
 
 ## P00 — Fattibilità e decisioni bloccanti
 
@@ -309,6 +321,8 @@ La fixture principale resta un progetto sintetico con tre repository indipendent
 ## 5. Fuori dal primo MVP
 
 Cloud sync, multiutenza con account o server di Lagoto, billing di Lagoto, marketplace, IDE completo, scheduler remoto, routing autonomo a pagamento, importazione indiscriminata delle chat storiche (l’importazione selettiva entra con la milestone «Contesto di progetto», [decisione 0004](docs/decisions/0004-posizionamento-contesto-di-progetto.md)), squadre senza conferma umana o oltre tre compagni e memorie vettoriali generiche. Nessun controllo presunto di agenti avviati fuori dall’app. Di AionUi non si riprendono hub delle estensioni, canali chat, cron, pet, assistenti Office, WebUI remota, app mobile, motore interno `aionrs`, Electron e server HTTP.
+
+Il nodo autogestito e la chat web sono proposte per la milestone successiva, con criteri di prova propri. [ADR 0006](docs/decisions/0006-nodo-autogestito-e-wiki-esportabile.md)
 
 Possibili estensioni dopo misure reali: Kimi Code nativo, Grok multi-agent, altri server locali, GitHub Enterprise, recupero semantico mirato, squadre più ampie e ulteriori sistemi operativi. Richiedono decisione e prove proprie. [Paper e limiti sperimentali](docs/research.md) guidano gli esperimenti, non certificano il prodotto.
 

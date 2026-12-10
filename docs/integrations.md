@@ -1,6 +1,6 @@
 # Integrazioni, modelli e accesso
 
-**Stato:** specifica e adapter sperimentali; smoke positivi limitati alle combinazioni nel [report](evidence/implementation-2026-10-05.md). Nessun gate completo.
+**Stato:** specifica e adapter sperimentali della v0.1.0, matrice proposta per lo scambio di contesto · **Aggiornamento:** 10 dicembre 2026. Gli smoke della beta sono nel [report](evidence/implementation-2026-10-05.md).
 
 ## Separare cinque dimensioni
 
@@ -56,3 +56,23 @@ Per le altre integrazioni non si presume un endpoint quota utilizzabile: P00 ver
 Per ogni combinazione harness × versione × modello × endpoint, provare: autenticazione e revoca; messaggio/stream; lettura e modifica autorizzata della fixture; tool call e rifiuto permesso; cancellazione del turno e chiusura; figli osservabili; usage e semantica dei contatori; configurazione isolata; errore/restart e resume ove supportato; contesto ridotto e directory multiple. Un probe senza credenziali può provare l’errore di accesso, non l’integrazione riuscita.
 
 Catalogo, piano o prezzo cambiati richiedono aggiornamento della fonte e riconciliazione esplicita. Le versioni non provate appaiono come tali. Il fallimento del gate Qwen blocca quel percorso e richiede revisione dell’ADR; non attiva un harness alternativo automaticamente.
+
+## Scambio di contesto con altri agenti
+
+Proposta dopo la v0.1.0. Un profilo di scambio associa un’identità e una superficie autorizzata a progetti espliciti. Per ogni combinazione si verificano separatamente lettura del contesto, proposta di aggiornamento, acquisizione di modifiche nate nella chat esterna e attivazione da parte di un altro agente. La matrice incrocia le [superfici documentate dai prodotti](sources.md#contesto-condiviso-e-nodo-autogestito) con le prove da fare in Lagoto. Gli smoke della [matrice della beta](compatibility.md) riguardano il rispettivo adapter e versione.
+
+| Superficie | Percorso documentato o sperimentale | Prova di scambio in Lagoto |
+| --- | --- | --- |
+| Codex | App Server già usato per gli eventi dei turni gestiti da Lagoto. Hook per una chat desktop collegata e accesso da telefono tramite Codex Remote (T01, T28) | Da provare la pubblicazione automatica della revisione da un turno locale e da un turno avviato via Remote. Remote usa un host acceso e raggiungibile. |
+| Cursor CLI | Adapter ACP della beta, con copertura parziale registrata per la versione provata (T15, T16) | Da provare lettura e proposta via MCP sulla configurazione effettiva e acquisizione da una sessione avviata fuori da Lagoto. |
+| T3 Code | MCP per agenti esterni con accesso a thread e notifiche di turno documentate (T33) | Da provare il collegamento al progetto, la consegna da evento e il recupero dopo la perdita temporanea della sottoscrizione. |
+| OpenMausBot | Connettori MCP personalizzati e server MCP `stdio` per consultare i thread e interagire con i bot (T34) | Da provare lettura e proposta in un bot collegato e l’acquisizione selettiva del risultato di un thread. |
+| Grok Bot | MCP remoto per invocare strumenti e webhook per avviare le routine configurate (T30) | Da provare che il Bot legga la revisione, riporti un risultato correlato e possa chiedere una verifica a un altro agente. Registrare accettazione del trigger e risultato separatamente. |
+| ChatGPT e Work | MCP personalizzati su web nei workspace abilitati. Le chat Work su web e Work Cloud su desktop possono sottoscrivere eventi del connettore (T29) | Da provare lettura e proposta in una chat abilitata. Per le chat ordinarie nell’app mobile, l’importazione selettiva è un percorso distinto e la cattura automatica resta da verificare. |
+| Dot | Sottoscrizioni a eventi MCP per le configurazioni supportate da OpenAI. S.space documenta un proprio collegamento a stanze condivise (T29) | Da provare il recapito di un cambiamento rilevante al Dot collegato e il ritorno del risultato. |
+| Meta Muse | Connettori personalizzati documentati da Meta. Un controllo periodico della casella è riportato da AgentMsgr (T31) | Da provare accesso al contesto e pubblicazione di un risultato per il progetto autorizzato. Misurare il ritardo con Muse inattiva. |
+| Instinct | Messaggistica documentata. Agent Tincan descrive una prova di attivazione via email (T32) | Percorso sperimentale soggetto ai termini e alle opzioni dell’account. Da verificare sia una risposta sia un incarico iniziato da Instinct attraverso un canale autorizzato. |
+
+I modelli API e locali gestiti direttamente da Lagoto possono usare gli eventi del rispettivo adapter. I prodotti esterni mantengono le proprie identità, memoria e integrazioni. Per esempio, Grok Bot usa il proprio account e le relative routine, mentre Grok Build è una superficie di coding distinta. Contratti e fixture pubblici permettono ad altri connettori di aggiungere il supporto per capacità.
+
+Per indicare una capacità come provata registrare versione, account o piano supportato, modalità di autorizzazione, direzione, data del test e una rilettura o ricevuta osservabile. Provare anche scadenza, revoca, fonte offline, retry e aggiornamento concorrente. Le notifiche di un servizio attestano il recapito solo nella misura osservata. Il risultato va verificato nel thread o nella revisione a cui si riferisce. [Contratto](memory-handoff.md#contesto-condiviso-del-progetto) · [Tappe e prove](../ROADMAP.md#tappe-proposte-per-il-contesto-di-progetto)

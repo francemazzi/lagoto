@@ -23,4 +23,12 @@ Punti in cui le fonti divergono o manca una decisione. Ogni voce indica le fonti
 - **Aperta il:** 7 dicembre 2026, come conseguenza di [0004](0004-posizionamento-contesto-di-progetto.md).
 - **Da decidere:** formato aperto del Context Pack; struttura e percorso della lavagna e della base di conoscenza; fonti e modalità dell'importazione selettiva (ChatGPT, claude.ai, Codex, Claude Code); gestione dei conflitti e della provenienza fra persone diverse; separazione dei dati di clienti diversi; numero e nome della milestone.
 - **Fonti:** [Paper/README.md](../../Paper/README.md) v0.2; [memoria e handoff](../memory-handoff.md); [ROADMAP.md §3](../../ROADMAP.md).
-- **Si chiude con:** una o più decisioni di tipo `architettura` e le nuove fasi in ROADMAP.
+- **Proposte del 10 dicembre 2026:** [0005](0005-contesto-condiviso-tra-chat-e-agenti.md) per ubicazione del contesto, Pensiero libero e integrazioni. [0006](0006-nodo-autogestito-e-wiki-esportabile.md) per pubblicazione della wiki e modalità autogestita.
+- **Si chiude con:** approvazione delle decisioni applicabili e adozione delle relative tappe in [ROADMAP](../../ROADMAP.md#tappe-proposte-per-il-contesto-di-progetto).
+
+## Q4 — Nodo autogestito raggiungibile a Mac spento
+
+- **Aperta il:** 10 dicembre 2026.
+- **Fonti in conflitto:** la [decisione 0004, punto 4](0004-posizionamento-contesto-di-progetto.md#decisione) adotta la modalità senza server di Lagoto. La richiesta di continuare a pubblicare dal telefono e dai connettori a Mac spento, raccolta in [ADR 0006](0006-nodo-autogestito-e-wiki-esportabile.md#contesto), richiede un servizio raggiungibile in quel momento.
+- **Da decidere:** se aggiungere dopo la beta il nodo autogestito facoltativo e i relativi criteri di disponibilità, accesso e ripristino.
+- **Si chiude con:** approvazione di [ADR 0006](0006-nodo-autogestito-e-wiki-esportabile.md) o scelta di un’altra modalità documentata.

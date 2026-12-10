@@ -1,6 +1,6 @@
 # Memoria, contesto e passaggio fra modelli
 
-**Stato:** specifica da implementare · **Aggiornamento:** 28 settembre 2026.
+**Stato:** specifica del passaggio tra runtime e proposta di contesto condiviso · **Aggiornamento:** 10 dicembre 2026.
 
 La continuità significa recuperare file e stato osservabile: obiettivo, istruzioni confermate, decisioni, repository, verifiche e azioni aperte. Non significa trasferire ragionamento interno, KV-cache o una sessione proprietaria fra provider.
 
@@ -82,3 +82,26 @@ L’MVP non richiede una rete di agenti. Per handoff e futuri sottotask usare me
 ACP è un confine client–agente; A2A riguarda agenti, task e artefatti. Nessuno dei due garantisce da solo memoria condivisa, verità delle prove o semantica di quota. [Fonti dei protocolli](sources.md#protocolli-e-servizi-multi-agent). Eventuali specialisti futuri lavoreranno su sottotask separabili e worktree separati, con integrazione verificata da un unico responsabile.
 
 Accettazione: P07–P08 e scenari `MEM-*`/`HAND-*` in [Validazione](validation.md), inclusi cloud → locale → cloud e riduzione della finestra.
+
+## Contesto condiviso del progetto
+
+Proposta dopo la v0.1.0. La lavagna conserva una revisione per progetto con visione, decisioni vigenti, lavori, blocchi, prossimi passi e riferimenti alla fonte. Il thread conserva l’obiettivo specifico del lavoro. Il Context Pack è la vista di quella revisione preparata per un incarico e un destinatario. [ADR 0005](decisions/0005-contesto-condiviso-tra-chat-e-agenti.md)
+
+### Contratto di scambio
+
+Il formato JSON è versionato e condiviso fra modi locale e autogestito. Ogni aggiornamento porta un identificativo stabile della fonte e dell’evento, lo spazio e il progetto, il thread quando noto, l’autore, l’ora, la revisione di partenza e i riferimenti alle prove disponibili. Spazio e progetto sono verificati rispetto al connettore autenticato. Per le chat esterne, l’associazione identifica anche il profilo e il thread di origine.
+
+| Operazione | Comportamento proposto |
+| --- | --- |
+| Leggere il contesto | Per un progetto e un incarico restituisce revisione vigente, cambiamenti dalla revisione nota se disponibili e riferimenti accessibili. Un nuovo destinatario può partire dalla vista corrente già filtrata. |
+| Proporre un aggiornamento | Valida provenienza, permessi e revisione. Restituisce una ricevuta con esito acquisito, in revisione o in conflitto. Un retry dello stesso evento recupera l’esito già registrato. |
+| Delegare un incarico | Registra mittente, destinatario, thread, domanda, revisione e dati consentiti, insieme al mandato e ai limiti applicabili. Correla la risposta al thread originario. |
+
+Il contratto è esposto tramite strumenti MCP per i client compatibili. L’acquisizione automatica è responsabilità del connettore, che riceve eventi documentati di cambio stato o fine turno, oppure rileva gli aggiornamenti con un controllo periodico dove supportato. La copertura e la freschezza della fonte sono visibili. Quando viene notificata una nuova revisione a un agente, registrare consegna confermata e revisione richiesta al momento della lettura come eventi distinti. [Matrice delle integrazioni](integrations.md#scambio-di-contesto-con-altri-agenti)
+
+### Pubblicazione e riuso
+
+1. **Acquisire.** Registrare l’evento una volta e conservare la provenienza. Un evento può produrre un fatto osservato, una proposta o una conferma. Valutare prove e autorizzazione prima di cambiare lo stato vigente. Una proposta di modifica alla visione o a una decisione richiede conferma.
+2. **Pubblicare.** Applicare alla revisione corrente solo le modifiche valide. Riconoscere gli eventi già acquisiti e segnalare due modifiche incompatibili allo stesso elemento. Pubblicare una nuova revisione quando cambia lo stato condiviso, quindi aggiornare la vista Markdown. [Pubblicazione e ripristino](architecture.md#pubblicazione-markdown-e-ripristino)
+3. **Consegnare il minimo utile.** Fornire obiettivo e vincoli con le decisioni vigenti, le novità rilevanti e i riferimenti agli artefatti. Riutilizzare estratti e prove esistenti, deduplicare fatti e recuperare i dettagli su richiesta. Versionare il contesto consegnato per sapere che cosa l’agente ha ricevuto. La [prova di accettazione](../ROADMAP.md#tappe-proposte-per-il-contesto-di-progetto) confronta copertura dei fatti e token consegnati sulla stessa fixture.
+4. **Riusare un’idea.** Pensiero libero mantiene conversazioni e suggerimenti nella vista privata. Quando l’utente conferma un’idea per un progetto, Lagoto registra l’estratto, la destinazione, l’autorizzazione e il riferimento alla fonte. Gli altri thread privati continuano a seguire le proprie regole di accesso. Revocare la condivisione esclude il passaggio dalle future letture e pubblicazioni.

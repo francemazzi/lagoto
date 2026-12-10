@@ -1,18 +1,21 @@
 # Documentazione di Lagoto
 
-**Versione:** 0.4 · **Data:** 6 ottobre 2026 · **Stato:** specifica approvata e implementazione parziale. [Report](evidence/implementation-2026-10-05.md).
+**Versione:** 0.4 · **Aggiornamento:** 10 dicembre 2026 · **Stato:** specifica della beta approvata e implementazione parziale, proposte per la milestone successiva. [Report](evidence/implementation-2026-10-05.md)
 
-Il percorso previsto è: **collegare integrazioni → scegliere un modello disponibile → lavorare → cambiare modello conservando lo stato → consegnare su GitHub**. Le funzionalità descritte costituiscono i requisiti; il report distingue le parti realizzate dalle prove ancora mancanti. Gli esempi sono sintetici; nessun importo o piano rappresenta i consumi personali dell’utente.
+Il percorso della beta va dalla configurazione delle integrazioni alla consegna esplicita su GitHub, passando per task persistenti e cambio modello. Il report distingue l’implementazione dalle prove ancora mancanti. Le proposte per la milestone successiva hanno stato e criteri di accettazione propri. Gli esempi sono sintetici.
 
 ## Percorso di lettura
 
 | Documento | Contenuto |
 | --- | --- |
-| [Roadmap P00–P16](../ROADMAP.md) | Ordine di sviluppo, dipendenze, requisiti e gate; v0.1.0, milestone «Contesto di progetto»; Cowork sospesa |
+| [Roadmap](../ROADMAP.md) | Requisiti e gate v0.1.0, tappe proposte per il contesto di progetto, Cowork sospesa |
 | [Prodotto e UX](product-ux.md) | Tre aree, onboarding, flussi e stati visibili |
 | [Architettura](architecture.md) | Responsabilità, contratti, persistenza e confini |
 | [Registro delle decisioni](decisions/README.md) | Decisioni e ADR numerati, stati, modello e questioni aperte |
 | [Concorrenti](competitors/README.md) | T3 Code e Orca: analisi del codice e confronto con Lagoto |
+| [ADR 0006](decisions/0006-nodo-autogestito-e-wiki-esportabile.md) | Proposta per NAS o altro host, accesso mobile e wiki aperta |
+| [ADR 0005](decisions/0005-contesto-condiviso-tra-chat-e-agenti.md) | Proposta per chat di progetto, Pensiero libero e contesto condiviso tra agenti |
+| [Decisione 0004](decisions/0004-posizionamento-contesto-di-progetto.md) | Posizionamento approvato e milestone «Contesto di progetto» |
 | [ADR 0003](decisions/0003-cowork.md) | Architettura Cowork: squadra, registro ACP, messaggi fra conversazioni; conferma SwiftUI e stdio |
 | [ADR 0002](decisions/0002-native-macos.md) | SwiftUI, Node incluso, better-sqlite3 e Cursor obbligatorio |
 | [ADR 0001](decisions/0001-runtime-and-adapters.md) | Scelta dell’harness, alternative e condizioni di validazione |
@@ -22,7 +25,7 @@ Il percorso previsto è: **collegare integrazioni → scegliere un modello dispo
 | [Memoria e handoff](memory-handoff.md) | Checkpoint, Context Pack, recupero ed effetti esterni |
 | [GitHub e cartelle](github.md) | Riconoscimento, collegamento e pubblicazione esplicita |
 | [Ricerca scientifica](research.md) | Paper e preprint: risultati, limiti e decisioni |
-| [Fonti tecniche](sources.md) | Documentazione dei produttori e protocolli, consultata il 28 settembre 2026 |
+| [Fonti tecniche](sources.md) | Documentazione dei produttori e protocolli, con date di consultazione |
 | [Validazione](validation.md) | Scenari, metriche, tracciabilità e criteri di rilascio |
 | [Evidenze](evidence/README.md) | Come registrare prove future e controlli documentali |
 

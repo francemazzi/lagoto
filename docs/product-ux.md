@@ -1,6 +1,6 @@
 # Prodotto e UX
 
-**Stato:** comportamento pianificato · **Aggiornamento:** 28 settembre 2026.
+**Stato:** comportamento pianificato della v0.1.0, proposta di chat condivisa per la milestone successiva · **Aggiornamento:** 10 dicembre 2026.
 
 ## Un percorso semplice
 
@@ -77,3 +77,13 @@ Verificare 1280×800 e 1568×984, tema leggibile, tastiera completa, focus visib
 | Avanzamento | Criteri verificati sulla revisione corrente, per esempio 4/6 |
 
 Accettazione: P02 verifica navigazione e stati; P03 cartelle/task; P06 integrazioni; P08 passaggi; P09 batterie; P11 consegna. Gli scenari completi sono in [Validazione](validation.md).
+
+## Chat di progetto e Pensiero libero
+
+Proposta dopo la v0.1.0. La vista si apre sulla conversazione, con progetti e chat nella sidebar, un solo composer, scelta del modello e menzioni agli agenti. Lavagna e fonti sono apribili quando servono. La chat mostra l’obiettivo corrente e la revisione del progetto a cui si riferisce. Quando si riapre il thread o si cambia modello, il lavoro riprende dallo stesso obiettivo con il contesto autorizzato più recente.
+
+Una chat aperta da un ambiente esterno usa l’associazione verificata tra il thread e il progetto. Un thread senza progetto, con uno spazio già autorizzato, si apre nel **Pensiero libero** di quello spazio, con visibilità privata e raggruppamento per giorno nel fuso dell’utente. Se manca un’associazione allo spazio, il connettore mostra che la fonte è in attesa di configurazione. L’app può suggerire un progetto o un passaggio da riusare nella vista privata. La conferma mostra il passaggio, la fonte e il progetto che lo riceverà. Ogni idea si conferma singolarmente.
+
+Nel thread di progetto, l’utente può assegnare direttamente un incarico a un agente. Anche un agente già autorizzato può consultare un altro partecipante entro il mandato ricevuto. La chat mostra chi ha chiesto cosa, il risultato ricevuto e la fonte. Gli stati «in attesa del connettore», «in attesa dell’host» e «serve una conferma» indicano cosa manca per riprendere.
+
+**Da telefono.** In modalità autogestita, la chat web apre gli stessi progetti e thread sul nodo. L’interfaccia mostra quale revisione del contesto è disponibile. Se una fonte è in ritardo o un aggiornamento è accodato, l’utente lo vede prima di riprendere il lavoro. [Contesto condiviso](decisions/0005-contesto-condiviso-tra-chat-e-agenti.md) · [Nodo autogestito](decisions/0006-nodo-autogestito-e-wiki-esportabile.md)

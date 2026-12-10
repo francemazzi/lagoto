@@ -6,7 +6,7 @@
 
 **Gli agenti cambiano. Il lavoro resta.**
 
-Lagoto è un progetto open source per un’app desktop local-first che riunisce agenti di coding, modelli cloud e modelli locali in un’unica interfaccia. L’obiettivo è scegliere come lavorare e conservare lo stato verificabile del task quando si cambia modello.
+Lagoto è un progetto open source e local-first per lavorare con agenti di coding, modelli cloud e modelli locali in una chat organizzata per progetti. Il progetto conserva lo stato verificabile del lavoro mentre cambi modello o riprendi un incarico in un’altra sessione.
 
 ## La visione
 
@@ -20,7 +20,11 @@ Lagoto è un progetto open source per un’app desktop local-first che riunisce 
 
 **Consegna consapevole.** Modifiche e verifiche saranno revisionabili per repository; commit e push successivi saranno azioni esplicite. Un modello locale senza plafond apparirà come “Locale · disponibile”, con i propri limiti di risorse e capacità.
 
-Lagoto non vuole essere un altro IDE né un nuovo agente: vuole conservare lo stato verificabile del lavoro e rendere semplice affidarlo all’agente successivo.
+## Dopo la prima beta
+
+La milestone «Contesto di progetto» porta obiettivi, decisioni, prove e prossimi passi in una lavagna versionata. La [proposta di contesto condiviso](docs/decisions/0005-contesto-condiviso-tra-chat-e-agenti.md) descrive come proseguire una chat cambiando modello, consultare altri agenti e aggiornare lo stesso progetto anche da strumenti esterni. Le chat senza progetto entrano in Pensiero libero. Scegli tu quali idee condividere con un progetto.
+
+La [proposta per il nodo autogestito](docs/decisions/0006-nodo-autogestito-e-wiki-esportabile.md) prevede una chat web e aggiornamenti a computer spento con un NAS o un altro host raggiungibile. Le due modalità previste, locale e autogestita, condividono il formato aperto, con pubblicazione in Markdown per Obsidian ed export del contesto in JSON versionato.
 
 ## Stato
 
