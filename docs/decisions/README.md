@@ -25,6 +25,8 @@ Questa cartella raccoglie le decisioni di Lagoto che vincolano prodotto, archite
 | [0004](0004-posizionamento-contesto-di-progetto.md) | Lagoto come proprietario del contesto di progetto | prodotto | accettata il 7 dicembre 2026 |
 | [0005](0005-contesto-condiviso-tra-chat-e-agenti.md) | Contesto condiviso tra chat e agenti | architettura e prodotto | proposta |
 | [0006](0006-nodo-autogestito-e-wiki-esportabile.md) | Nodo autogestito e wiki esportabile | architettura | proposta |
+| [0007](0007-sidebar-bot-progetti-e-file.md) | Navigazione per bot, progetti e file | prodotto | proposta |
+| [0008](0008-bot-collegati-e-regia-facoltativa.md) | Bot collegati e regia facoltativa | architettura e prodotto | proposta |
 
 Le questioni non ancora decise sono in [questioni-aperte.md](questioni-aperte.md). I confronti con prodotti simili, che alimentano le decisioni di posizionamento, sono in [../competitors/](../competitors/README.md).
 

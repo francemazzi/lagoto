@@ -32,6 +32,8 @@ Il [flusso di T3 Code](https://github.com/pingdotgg/t3code/blob/main/docs/user/R
 
 Le tappe proposte partono dopo la v0.1.0 dalla lavagna locale, poi aggiungono la collaborazione tra agenti. Il [nodo autogestito](0006-nodo-autogestito-e-wiki-esportabile.md) è una proposta separata. Il lavoro osservato in GitHub o in un altro sistema conserva il riferimento al record originale. I progetti e gli spazi privati hanno perimetri distinti, compresi ricerca, export e accesso degli agenti.
 
+La [navigazione per bot, progetti e file](0007-sidebar-bot-progetti-e-file.md) propone come raggiungere chat e fonti. I [bot collegati e la regia facoltativa](0008-bot-collegati-e-regia-facoltativa.md) specificano identità, assegnazione e ritorno dell'esito usando il contratto di contesto di questo ADR.
+
 ## Verifica
 
 - Riaprire una chat da un altro modello e recuperare obiettivo, decisione vigente e prossimo passo dalla stessa revisione.
@@ -43,3 +45,4 @@ Le tappe proposte partono dopo la v0.1.0 dalla lavagna locale, poi aggiungono la
 | Data | Modifica |
 | --- | --- |
 | 10 dicembre 2026 | Prima stesura |
+| 11 dicembre 2026 | Collegamento alle proposte per navigazione, bot e regia |
