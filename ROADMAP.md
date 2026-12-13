@@ -79,10 +79,10 @@ Per il confronto sul contesto, usare la stessa fixture e lo stesso tokenizer per
 - [x] **P00.1 — Inventario.** Rilevare versioni Git, gh, runtime e harness senza installazioni implicite. **P00-I01:** binario assente, valido e non riconosciuto producono stati diversi; compilare la [matrice](docs/compatibility.md).
 - [ ] **P00.2 — Accesso.** Provare login nativi, API separate, revoca e conservazione sicura. **P00-I02:** auth assente/annullata/scaduta/completata; nessun token negli artefatti e nessun fallback da subscription ad API.
 - [x] **P00.3 — Protocollo e permessi.** Provare messaggio, streaming, tool, rifiuto permesso, accesso multi-root, stop e resume ove documentato. **P00-I03:** capability registrate per combinazione esatta; metodo assente non simulato come riuscito; probe senza credenziali non equivale a smoke riuscito.
-- [ ] **P00.4 — Packaging.** Spike SwiftUI che avvia Node incluso, SQLite e Git da Finder. **P00-I04:** nessuna dipendenza da Node di sistema o terminale aperto; better-sqlite3 e runtime provati nel pacchetto distribuito (firma ad hoc a costo zero; con Developer ID e Hardened Runtime solo se l'iscrizione esiste già, vedi `docs/distribution.md`).
+- [x] **P00.4 — Packaging.** Spike SwiftUI che avvia Node incluso, SQLite e Git da Finder. **P00-I04:** nessuna dipendenza da Node di sistema o terminale aperto; better-sqlite3 e runtime provati nel pacchetto distribuito (firma ad hoc a costo zero; con Developer ID e Hardened Runtime solo se l'iscrizione esiste già, vedi `docs/distribution.md`).
 - [ ] **P00.5 — Test nativi.** Provare XCUITest su macOS e documentare smoke manuali residui. **P00-I05:** apertura app e richiesta/risposta IPC nel binario nativo; nessun endpoint di automazione nel pacchetto di distribuzione.
 - [ ] **P00.6 — Qwen Code SDK e locale.** Fissare una versione dello SDK sperimentale e provare separatamente Qwen cloud, Kimi API e un modello Ollama. **P00-I06:** eventi, tool, permessi, interrupt/close, usage, configurazione isolata e recupero; server locale spento, modello assente, coda e rete disattivata correttamente distinti. Nessun modello cloud etichettato locale.
-- [ ] **P00.7 — GitHub.** Provare Git/gh, credential store, rilevamento remoto e creazione privata su fixture autorizzata. **P00-I07:** account senza permessi, auth annullata e creazione con push fallito sono recuperabili; nessun token estratto, remote sovrascritto o repo duplicato.
+- [x] **P00.7 — GitHub.** Provare Git/gh, credential store, rilevamento remoto e creazione privata su fixture autorizzata. **P00-I07:** account senza permessi, auth annullata e creazione con push fallito sono recuperabili; nessun token estratto, remote sovrascritto o repo duplicato.
 - [x] **P00.8 — Telemetria e piani.** Identificare fonti documentate, scope, unità, quota/piano, finestre, freschezza e visibilità esterna. **P00-I08:** misure reali, manuali, stimate, mancanti e vecchie distinte; contratto di usage definito prima del registro P05; nessuna conversione prezzo subscription→token.
 
 **Gate:** ADR con risultati e versioni, fattibilità dei confini comuni e stato esplicito di ciascun percorso. Un requisito essenziale fallito blocca l’integrazione corrispondente; niente sostituzione silenziosa dell’harness. Quota non esposta ammette budget personale stimato. Fonti: [registro tecnico](docs/sources.md).
@@ -162,13 +162,13 @@ Per il confronto sul contesto, usare la stessa fixture e lo stesso tokenizer per
 **Dipende da:** P05 e gate del percorso corrispondente in P00.
 
 - [ ] **P06.1 — Claude Code.** Adapter del binario ufficiale, stream e sessione nativa. **P06-I01:** fixture più smoke su repo di prova con lettura, modifica autorizzata, permesso e interruzione.
-- [ ] **P06.2 — Codex.** App Server stdio, handshake, thread/turn e approvazioni. **P06-I02:** smoke equivalente; schema/versione incompatibile non trasformato in successo vuoto.
+- [x] **P06.2 — Codex.** App Server stdio, handshake, thread/turn e approvazioni. **P06-I02:** smoke equivalente; schema/versione incompatibile non trasformato in successo vuoto.
 - [ ] **P06.3 — Integrazioni e piani.** Onboarding, Keychain, login nativi, piano/rinnovo rilevati o manuali, logout. **P06-I03:** origine dei dati visibile, account scaduto blocca avvio, nessun segreto nel task; cambio endpoint non riusa ciecamente la chiave.
 - [x] **P06.4 — Catalogo e capacità.** Modelli abilitati, parametri supportati e identità richiesta/risolta. **P06-I04:** modello rimosso, effort assente o profilo mutato non causano fallback silenzioso.
 - [x] **P06.5 — Flusso UI.** Messaggi, strumenti, permessi e separatori di run. **P06-I05:** turno completo per ogni percorso; risposta finale non marca automaticamente completo il task.
 - [x] **P06.6 — Errori.** Distinguere quota, credito, auth, rete, processo e tool. **P06-I06:** causa/azione pertinenti e file conservati; nessuna spesa alternativa implicita.
 - [ ] **P06.7 — Qwen e Kimi API.** Adapter SDK isolato, profili e credenziali distinti. **P06-I07:** smoke separati su entrambi, modello/tool/usage registrati e nessuna contaminazione di configurazione/account.
-- [ ] **P06.8 — Ollama.** Profilo locale, contesto e risorse configurati, coda e cancellazione. **P06-I08:** inferenza locale con rete disabilitata nella fixture, server assente/coda/errore caricamento distinti; nessuna terminazione globale di un server esterno condiviso.
+- [x] **P06.8 — Ollama.** Profilo locale, contesto e risorse configurati, coda e cancellazione. **P06-I08:** inferenza locale con rete disabilitata nella fixture, server assente/coda/errore caricamento distinti; nessuna terminazione globale di un server esterno condiviso.
 
 **Gate:** prove reali sanitizzate per i percorsi dichiarati; rate limit ed esaurimento simulati in CI senza consumare intenzionalmente l’intera quota. Nessuna estensione a tutti i modelli di un provider.
 
@@ -202,7 +202,7 @@ Per il confronto sul contesto, usare la stessa fixture e lo stesso tokenizer per
 
 **Dipende da:** P05, P06 e P08.
 
-- [ ] **P09.1 — UsageProvider.** Collegare le fonti documentate censite in P00 al ledger P05. **P09-I01:** misure presenti, assenti, auth scaduta, errore rete e stale distinti, senza impedire recupero del task.
+- [x] **P09.1 — UsageProvider.** Collegare le fonti documentate censite in P00 al ledger P05. **P09-I01:** misure presenti, assenti, auth scaduta, errore rete e stale distinti, senza impedire recupero del task.
 - [x] **P09.2 — Pool e finestre.** Identità condivisa, reset, freschezza e vincoli simultanei. **P09-I02:** cambiare modello non ricarica il pool; limiti brevi/rolling non diventano plafond mensili; niente somma di unità diverse.
 - [x] **P09.3 — Contesto e memoria.** Separare finestra misurata, stima del pacchetto e checkpoint. **P09-I03:** token cumulativi non diventano occupazione; compattazione e misura mancante rappresentate correttamente.
 - [x] **P09.4 — Avanzamento.** Criteri verificati sulla revisione corrente. **P09-I04:** “ho finito” non chiude il task; codice cambiato invalida prove pertinenti, criteri qualitativi richiedono revisione umana.
