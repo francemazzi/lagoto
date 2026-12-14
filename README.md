@@ -30,7 +30,7 @@ La [proposta per il nodo autogestito](docs/decisions/0006-nodo-autogestito-e-wik
 
 App di sviluppo per macOS 15+ su Apple Silicon, con SwiftUI e Node incluso. Conversazione, profili, worktree, cambio modello, checkpoint Git, verifiche, revisione e backup sono implementati. Sono stati provati dieci turni e nove passaggi reali fra i sei percorsi di integrazione; un DMG di sviluppo ha superato notarizzazione e avvio Finder. **La beta v0.1.0 non è ancora rilasciabile:** i gate P00–P12 restano aperti. [Stato preciso, limiti ed evidenze](docs/evidence/progress-2026-10-05.md). Non serve un account Lagoto.
 
-[Roadmap di sviluppo](ROADMAP.md) · [Documentazione e ricerca](docs/README.md) · [Calcolo della batteria](docs/daily-battery.md) · [Licenza](LICENSE)
+[Roadmap di sviluppo](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Documentazione e ricerca](docs/README.md) · [Calcolo della batteria](docs/daily-battery.md) · [Licenza](LICENSE)
 
 ## Sviluppo locale
 
@@ -44,4 +44,4 @@ pnpm gate P00
 pnpm gate all
 ```
 
-I gate restituiscono un errore finché mancano le prove obbligatorie. `build/Xcode/Build/Products/Debug/Lagoto.app` è la build di sviluppo locale, non la beta. Apri Integrazioni, crea e verifica un profilo; aggiungi o clona repository in un progetto e avvia un nuovo lavoro. Una cartella non Git può essere preparata dai suoi Dettagli scegliendo i file del primo commit; “Crea e collega” propone poi la pubblicazione privata del branch committato. Il cambio di modello conserva task e worktree con un’anteprima del contesto. Verifiche, checkpoint e consegna sono nel pannello Dettagli del lavoro. Nessuna chiave è richiesta per i test deterministici.
+I gate restituiscono un errore finché mancano le prove obbligatorie. La build completa, i test nativi e una parte dei test deterministici (sandbox, `zsh`, Node incluso nel bundle) richiedono macOS; su Linux passano typecheck, lint, `pnpm build:runtime` e i test che non dipendono dal sistema. `build/Xcode/Build/Products/Debug/Lagoto.app` è la build di sviluppo locale, non la beta. Apri Integrazioni, crea e verifica un profilo; aggiungi o clona repository in un progetto e avvia un nuovo lavoro. Una cartella non Git può essere preparata dai suoi Dettagli scegliendo i file del primo commit; “Crea e collega” propone poi la pubblicazione privata del branch committato. Il cambio di modello conserva task e worktree con un’anteprima del contesto. Verifiche, checkpoint e consegna sono nel pannello Dettagli del lavoro. Nessuna chiave è richiesta per i test deterministici.
