@@ -35,6 +35,8 @@ async function fixture(options: { residual?: number; startedAt?: string; resetAt
   return { root, store, call, profile, poolId, cycle, budgets, spend, task };
 }
 const day = (n: number) => new Date(Date.UTC(2026, 9, 7 + n, 10, 0, 0));
+// Tests that read the wall clock need a cycle that contains today: a fixed cycle would expire with the calendar.
+const current = () => ({ startedAt: new Date(Date.now() - 3 * 86400000).toISOString(), resetAt: new Date(Date.now() + 27 * 86400000).toISOString() });
 
 describe('P09-I07 daily allowance arithmetic', () => {
   it('P09-I07 BAT-01 30 EUR, reserve 3 EUR, 30 days gives 0.90 EUR and a 60% battery after 0.36 EUR', async () => {
@@ -106,7 +108,7 @@ describe('P09-I08 calibration and local availability', () => {
 
 describe('P09-I09 reconciliation of account snapshots and external consumption', () => {
   it('P09-I09 BAT-08 local usage and an account snapshot over the same interval count once', async () => {
-    const f = await fixture();
+    const f = await fixture(current());
     f.budgets.status(f.profile.id, new Date());
     const t0 = new Date(Date.now() - 5 * 60_000);
     expect(f.budgets.reconcileSnapshot(f.poolId, 1_000_000, t0, { date: new Date(), source: 'account' })).toMatchObject({ state: 'baseline' });
@@ -116,13 +118,13 @@ describe('P09-I09 reconciliation of account snapshots and external consumption',
     expect((f.store.db.prepare('SELECT residual FROM budget_pools WHERE id=?').get(f.poolId) as any).residual).toBe(30 * EUR - 400_000);
   });
   it('P09-I09 BAT-09 external consumption today is attributed to today; across days it lowers the balance and is declared unattributed', async () => {
-    const f = await fixture();
+    const f = await fixture(current());
     const now = new Date(); f.budgets.status(f.profile.id, now);
     f.budgets.reconcileSnapshot(f.poolId, 0, new Date(now.getTime() - 5 * 60_000), { date: now });
     const same = f.budgets.reconcileSnapshot(f.poolId, 250_000, now, { date: now });
     expect(same).toMatchObject({ state: 'applied', external: 250_000, attributed: 250_000, coverage: 'complete' });
     expect(f.budgets.status(f.profile.id, now).allowance!.spent).toBe(250_000);
-    const g = await fixture();
+    const g = await fixture(current());
     const base = new Date(Date.now() - 26 * 3600_000); g.budgets.status(g.profile.id, new Date());
     g.store.db.prepare("INSERT INTO usage_snapshots(id,pool_id,cycle,metric,source,cumulative,observed_at) VALUES(?,?,?,?,?,?,?)").run(crypto.randomUUID(), g.poolId, g.cycle, 'tokens', 'account', 0, base.toISOString());
     const across = g.budgets.reconcileSnapshot(g.poolId, 500_000, new Date(), { date: new Date() });
@@ -132,7 +134,7 @@ describe('P09-I09 reconciliation of account snapshots and external consumption',
     expect(g.store.db.prepare("SELECT count(*) AS count FROM budget_changes WHERE kind='external_unattributed'").get()).toEqual({ count: 1 });
   });
   it('P09-I09 BAT-10 an old, decreasing, future or invalid snapshot is never turned into spending or a provider percentage', async () => {
-    const f = await fixture(); const now = new Date();
+    const f = await fixture(current()); const now = new Date();
     expect(f.budgets.reconcileSnapshot(f.poolId, 10, new Date(now.getTime() - 3600_000), { date: now })).toEqual({ state: 'stale', applied: false });
     f.budgets.reconcileSnapshot(f.poolId, 1000, new Date(now.getTime() - 60_000), { date: now });
     expect(() => f.budgets.reconcileSnapshot(f.poolId, 500, now, { date: now })).toThrow('contatore diminuito');
@@ -163,7 +165,7 @@ describe('P09-I09 reconciliation of account snapshots and external consumption',
 
 describe('P09-I06 thresholds warn once and stop on the precise value', () => {
   it('P09-I06 BAT-20 20%, 10% and 0% each warn once per allowance, survive restart and block at the exact zero', async () => {
-    const f = await fixture({ reservation: 1000 });
+    const f = await fixture({ ...current(), reservation: 1000 });
     const events: any[] = []; f.store.listener = event => events.push(event);
     const status = f.budgets.status(f.profile.id, new Date());
     const assigned = status.allowance!.assigned;
@@ -185,7 +187,7 @@ describe('P09-I06 thresholds warn once and stop on the precise value', () => {
     expect(events.filter(event => event.kind === 'budget_threshold')).toHaveLength(3);
   });
   it('P09-I06 a positive balance below one percent stays positive and still allows the warning logic to treat it as not zero', async () => {
-    const f = await fixture({ reservation: 1 });
+    const f = await fixture({ ...current(), reservation: 1 });
     const assigned = f.budgets.status(f.profile.id, new Date()).allowance!.assigned;
     const run = crypto.randomUUID();
     f.store.db.prepare('INSERT INTO runs(id,task_id,profile_id,state,model,created_at) VALUES(?,?,?,?,?,?)').run(run, f.task.id, f.profile.id, 'running', 'm', new Date().toISOString());
@@ -199,7 +201,7 @@ describe('P09-I06 thresholds warn once and stop on the precise value', () => {
 
 describe('P09-I10 average battery over enabled profiles', () => {
   it('P09-I10 averages only numeric budgets, highlights the lowest and excludes local, unconfigured, expired and disabled profiles', async () => {
-    const f = await fixture({ reservation: 1 });
+    const f = await fixture({ ...current(), reservation: 1 });
     const second = await f.call('profile/create', { name: 'Second pool', provider: 'claude', model: 'm2' });
     const pool2 = crypto.randomUUID(), cycle2 = crypto.randomUUID(), reset = new Date(Date.now() + 10 * 86400000).toISOString();
     f.store.db.prepare('INSERT INTO budget_pools(id,name,unit,residual,reserve,reset_at,cycle,timezone) VALUES(?,?,?,?,?,?,?,?)').run(pool2, 'P2', 'tokens', 10 * EUR, EUR, reset, cycle2, 'UTC');
