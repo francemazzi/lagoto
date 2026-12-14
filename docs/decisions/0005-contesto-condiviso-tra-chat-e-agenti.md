@@ -1,9 +1,9 @@
 # ADR 0005 — Contesto condiviso tra chat e agenti
 
 - **Tipo:** architettura e prodotto
-- **Stato:** proposta
+- **Stato:** accettata
 - **Data:** 10 dicembre 2026
-- **Decide:** da approvare
+- **Decide:** Francesco, 14 dicembre 2026, sulla versione con le revisioni del 14 dicembre
 - **Ambito:** milestone «Contesto di progetto», chat di progetto, Pensiero libero, Context Pack e integrazioni esterne
 
 ## Contesto
@@ -12,7 +12,7 @@ La [decisione 0004](0004-posizionamento-contesto-di-progetto.md) attribuisce a L
 
 Il [flusso di T3 Code](https://github.com/pingdotgg/t3code/blob/main/docs/user/README.md) offre un riferimento per la navigazione fra progetti, chat e modelli. Le superfici di integrazione dei vari prodotti espongono capacità diverse. La [matrice delle integrazioni](../integrations.md#scambio-di-contesto-con-altri-agenti) indica quali percorsi studiare e quali prove servono.
 
-## Decisione proposta
+## Decisione
 
 1. **Una chat di progetto con un obiettivo persistente.** Il thread conserva progetto, obiettivo e riferimenti al lavoro quando si riapre o cambia modello. Il composer permette di scegliere il modello o l’harness che prosegue il lavoro. Le deleghe fra agenti nello stesso thread (un agente che chiede una verifica a un altro e riprende al suo arrivo) restano fuori da questa decisione: coincidono con la parte di squadra sospesa dalla [decisione 0004, punto 6](0004-posizionamento-contesto-di-progetto.md#decisione) e richiedono una proposta propria. [Prodotto e UX](../product-ux.md#chat-di-progetto-e-pensiero-libero)
 2. **Pensiero libero come spazio privato.** Una nuova chat senza progetto parte in Pensiero libero nel suo spazio autorizzato, con raggruppamento giornaliero nel fuso dell’utente. Lagoto può trovare un’idea pertinente e suggerire un collegamento nella vista privata. La persona conferma ogni idea e il progetto di destinazione. Il progetto riceve il passaggio selezionato con un riferimento alla fonte. Fuori dallo spazio privato, il riferimento mostra solo informazioni accessibili al destinatario. [Memoria e handoff](../memory-handoff.md#contesto-condiviso-del-progetto)
@@ -45,4 +45,4 @@ Le tappe proposte partono dopo la v0.1.0 dalla lavagna locale con la wiki Markdo
 | Data | Modifica |
 | --- | --- |
 | 10 dicembre 2026 | Prima stesura |
-| 14 dicembre 2026 | Revisione consigliata prima dell’approvazione: tolte delega fra agenti e webhook in ingresso, acquisizione automatica limitata a proposte confermate, aggiunta la wiki Markdown da 0006 |
+| 14 dicembre 2026 | Approvata da Francesco con le revisioni: tolte delega fra agenti e webhook in ingresso, acquisizione automatica limitata a proposte confermate, aggiunta la wiki Markdown da 0006 |
