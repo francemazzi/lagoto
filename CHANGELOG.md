@@ -22,13 +22,12 @@ Prima beta personale per macOS 15+ su Apple Silicon. **Non ancora pubblicata:** 
 - **Batteria giornaliera.** Budget di oggi per profilo, soglie 20/10/0% con avviso singolo, riconciliazione degli snapshot dell’account, media dei profili abilitati. (P09, P09.10)
 - **Revisione e consegna.** Diff per repository con l’ultima verifica, criteri e deroghe visibili, export, backup e restore, retention e pulizia dello spazio. (P11)
 - **Gate e prove.** `pnpm gate` con manifest di copertura, freschezza degli smoke legata a runtime, fixture e dipendenze, XCUITest in CI e prova di carico. (P01, P12)
-- **Distribuzione a costo zero.** `pnpm package` produce DMG arm64, SHA-256 e note di rilascio; firma ad hoc senza notarizzazione, oppure Developer ID e notarizzazione se configurati. Lo script non crea tag e non pubblica. (P12.1, [Distribuzione](docs/distribution.md))
+- **Distribuzione firmata.** `pnpm package` produce DMG arm64 firmato con Developer ID, notarizzato e con ticket applicato, più SHA-256 e note di rilascio. Senza identità di firma e profilo di notarizzazione si ferma. Lo script non crea tag e non pubblica. (P12.1, [Distribuzione](docs/distribution.md))
 
 ### Limiti noti
 
 - Le prove live con credenziali e le prove native sul Mac di rilascio restano aperte: vedi i requisiti non spuntati P00–P12 nella [roadmap](ROADMAP.md) e lo [stato delle evidenze](docs/evidence/progress-2026-10-05.md).
 - Solo macOS 15+ su Apple Silicon. Niente Intel, iOS/iPadOS o sincronizzazione cloud. Aggiornamento manuale.
-- Nella distribuzione a costo zero macOS mostra l’avviso di Gatekeeper alla prima apertura; le note generate da `pnpm package` spiegano come aprire l’app.
 
 [Non rilasciato]: https://github.com/francemazzi/lagoto/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/francemazzi/lagoto/commits/main

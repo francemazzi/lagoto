@@ -35,8 +35,8 @@ async function fixture(options: { residual?: number; startedAt?: string; resetAt
   return { root, store, call, profile, poolId, cycle, budgets, spend, task };
 }
 const day = (n: number) => new Date(Date.UTC(2026, 9, 7 + n, 10, 0, 0));
-// Tests that read the clock need a cycle around the current date: a fixed cycle expires and turns them into a time bomb.
-const current = () => ({ startedAt: new Date(Date.now() - 86_400_000).toISOString(), resetAt: new Date(Date.now() + 29 * 86_400_000).toISOString() });
+// Tests that read the wall clock need a cycle that contains today: a fixed cycle would expire with the calendar.
+const current = () => ({ startedAt: new Date(Date.now() - 3 * 86400000).toISOString(), resetAt: new Date(Date.now() + 27 * 86400000).toISOString() });
 
 describe('P09-I07 daily allowance arithmetic', () => {
   it('P09-I07 BAT-01 30 EUR, reserve 3 EUR, 30 days gives 0.90 EUR and a 60% battery after 0.36 EUR', async () => {
@@ -118,13 +118,13 @@ describe('P09-I09 reconciliation of account snapshots and external consumption',
     expect((f.store.db.prepare('SELECT residual FROM budget_pools WHERE id=?').get(f.poolId) as any).residual).toBe(30 * EUR - 400_000);
   });
   it('P09-I09 BAT-09 external consumption today is attributed to today; across days it lowers the balance and is declared unattributed', async () => {
-    const f = await fixture();
+    const f = await fixture(current());
     const now = new Date(); f.budgets.status(f.profile.id, now);
     f.budgets.reconcileSnapshot(f.poolId, 0, new Date(now.getTime() - 5 * 60_000), { date: now });
     const same = f.budgets.reconcileSnapshot(f.poolId, 250_000, now, { date: now });
     expect(same).toMatchObject({ state: 'applied', external: 250_000, attributed: 250_000, coverage: 'complete' });
     expect(f.budgets.status(f.profile.id, now).allowance!.spent).toBe(250_000);
-    const g = await fixture();
+    const g = await fixture(current());
     const base = new Date(Date.now() - 26 * 3600_000); g.budgets.status(g.profile.id, new Date());
     g.store.db.prepare("INSERT INTO usage_snapshots(id,pool_id,cycle,metric,source,cumulative,observed_at) VALUES(?,?,?,?,?,?,?)").run(crypto.randomUUID(), g.poolId, g.cycle, 'tokens', 'account', 0, base.toISOString());
     const across = g.budgets.reconcileSnapshot(g.poolId, 500_000, new Date(), { date: new Date() });
@@ -134,7 +134,7 @@ describe('P09-I09 reconciliation of account snapshots and external consumption',
     expect(g.store.db.prepare("SELECT count(*) AS count FROM budget_changes WHERE kind='external_unattributed'").get()).toEqual({ count: 1 });
   });
   it('P09-I09 BAT-10 an old, decreasing, future or invalid snapshot is never turned into spending or a provider percentage', async () => {
-    const f = await fixture(); const now = new Date();
+    const f = await fixture(current()); const now = new Date();
     expect(f.budgets.reconcileSnapshot(f.poolId, 10, new Date(now.getTime() - 3600_000), { date: now })).toEqual({ state: 'stale', applied: false });
     f.budgets.reconcileSnapshot(f.poolId, 1000, new Date(now.getTime() - 60_000), { date: now });
     expect(() => f.budgets.reconcileSnapshot(f.poolId, 500, now, { date: now })).toThrow('contatore diminuito');
