@@ -97,7 +97,7 @@ struct ContentView: View {
         }
         .background { Button("Spazio e pulizia") { storage = true }.keyboardShortcut("s", modifiers: [.command, .option]).opacity(0).frame(width: 0, height: 0).accessibilityHidden(true) }
         .toolbar {
-            ToolbarItem(placement: .principal) { BatteryAverageView(bridge: bridge) }
+            ToolbarItem(placement: .principal) { UsageToolbarItem(bridge: bridge) }
             ToolbarItemGroup(placement: .primaryAction) {
                 Button("Cerca", systemImage: "magnifyingglass") { searchFocused = true }.keyboardShortcut("f", modifiers: .command).help("Cerca progetti e lavori (⌘F)").accessibilityIdentifier("focus-search")
                 Button("Nuovo progetto", systemImage: "folder.badge.plus") { newProject = true }.keyboardShortcut("n", modifiers: [.command, .shift]).accessibilityIdentifier("new-project")

@@ -81,6 +81,9 @@ export class RunManager {
         onProcess:client=>new ProcessLeases(this.store).track('run',runId,client),
         onEvent: (event: AdapterEvent) => {
           this.event(taskId, runId, event.kind, event);
+          if (profile.provider === 'claude' && event.kind === 'raw' && (event.payload as { type?: string } | null)?.type === 'rate_limit_event') {
+            this.store.publish('usage_changed');
+          }
           if(event.kind==='usage' && this.budgets.observe(runId,event)){
             this.event(taskId,runId,'error',{message:'Budget personale esaurito: arresto richiesto'});
             void this.stop(runId).catch(()=>{});

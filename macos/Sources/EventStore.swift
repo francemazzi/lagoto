@@ -10,6 +10,7 @@ enum EventTopic: Hashable, Sendable {
     case profiles       // a profile verification changed
     case crosswalk      // connection and mail intake status
     case budget         // allowances, renewals, overrides or a run reservation changed
+    case usage          // a provider supplied a quota reading
     case queueReady(String) // a turn ended well and the next queued message of this task can be sent
 }
 
@@ -49,6 +50,7 @@ enum EventTopic: Hashable, Sendable {
                 signal(.crosswalk)
                 if let id = payload["taskId"].string { signal(.task(id)) }
             case "budget_changed": signal(.budget)
+            case "usage_changed": signal(.usage)
             case "profiles_changed": signal(.profiles)
             case "queue_changed": if let id = payload["taskId"].string { signal(.task(id)) }
             case "queue_ready":

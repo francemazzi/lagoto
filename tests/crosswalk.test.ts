@@ -126,15 +126,17 @@ describe('Instinct to the original Lagoto thread', () => {
     } finally { reopened.close(); }
   });
 
-  it('preserves Crosswalk jobs from the version 014 pilot and leaves that slot available', async () => {
+  it('preserves Crosswalk jobs from the version 014 pilot and installs the quota index', async () => {
     const s = await setup();
     const id = randomUUID();
     s.jobs.arm(id,s.f.task.id,s.profileId,'Incarico della prova iniziale.');
-    s.f.store.db.prepare('UPDATE migrations SET version=14 WHERE version=15').run();
+    s.f.store.db.exec(`DROP INDEX events_provider_quota; DELETE FROM migrations WHERE version=14;
+      UPDATE migrations SET version=14 WHERE version=15;`);
     s.f.store.close();
     const reopened = new Store(s.f.store.directory);
     try {
-      expect(reopened.db.prepare('SELECT version FROM migrations WHERE version>=14').all()).toEqual([{ version: 15 }]);
+      expect(reopened.db.prepare('SELECT version FROM migrations WHERE version>=14').all()).toEqual([{ version: 14 }, { version: 15 }]);
+      expect(reopened.db.prepare("SELECT name FROM sqlite_master WHERE type='index' AND name='events_provider_quota'").get()).toBeDefined();
       expect(new Service(reopened).crosswalk.list(s.f.task.id)).toEqual([expect.objectContaining({ id, state: 'waiting' })]);
     } finally { reopened.close(); }
   });
@@ -142,13 +144,26 @@ describe('Instinct to the original Lagoto thread', () => {
   it('adds Crosswalk after an archive already using migration 014 for quota evidence', async () => {
     const s = await gitTask();
     const db = s.store.db;
-    db.exec(`DROP TABLE crosswalk_jobs; DROP TABLE crosswalk_connection; DELETE FROM migrations WHERE version=15;
-      INSERT INTO migrations VALUES(14,'fixture'); CREATE INDEX events_provider_quota ON events(seq);`);
+    db.exec('DROP TABLE crosswalk_jobs; DROP TABLE crosswalk_connection; DELETE FROM migrations WHERE version=15;');
     s.store.close();
     const reopened = new Store(s.store.directory);
     try {
       expect(reopened.db.prepare('SELECT version FROM migrations WHERE version>=14').all()).toEqual([{ version: 14 }, { version: 15 }]);
       expect(new Service(reopened).crosswalk.list(s.task.id)).toEqual([]);
+    } finally { reopened.close(); }
+  });
+
+  it('installs the quota index on archives from main that already have migration 015', async () => {
+    const s = await setup();
+    const id = randomUUID();
+    s.jobs.arm(id,s.f.task.id,s.profileId,'Incarico già presente.');
+    s.f.store.db.exec('DROP INDEX events_provider_quota; DELETE FROM migrations WHERE version=14;');
+    s.f.store.close();
+    const reopened = new Store(s.f.store.directory);
+    try {
+      expect(reopened.db.prepare('SELECT version FROM migrations WHERE version>=14').all()).toEqual([{ version: 14 }, { version: 15 }]);
+      expect(reopened.db.prepare("SELECT name FROM sqlite_master WHERE type='index' AND name='events_provider_quota'").get()).toBeDefined();
+      expect(new Service(reopened).crosswalk.list(s.f.task.id)).toEqual([expect.objectContaining({ id, state: 'waiting' })]);
     } finally { reopened.close(); }
   });
 

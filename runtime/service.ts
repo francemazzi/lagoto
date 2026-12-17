@@ -27,7 +27,7 @@ import { profileStates } from './profile-state.js';
 import { searchArchive } from './search.js';
 import { listDirectory, readWorkspaceFile, fileDiff } from './workspace-files.js';
 import { childrenReport, stopChild } from './children.js';
-import { readUsage, withFreshness } from './usage-sources.js';
+import { readUsage, UsageOverview, withFreshness } from './usage-sources.js';
 import { CrosswalkJobs } from './crosswalk.js';
 
 const crosswalkKey = z.string().regex(/^[A-Za-z0-9._~-]{12,512}$/);
@@ -45,6 +45,7 @@ export class Service {
   readonly repositories:Repositories;
   readonly github:GitHubLinks;
   readonly initializations:GitInitializations;
+  private readonly usage: UsageOverview;
   constructor(readonly store: Store, notify: (event: unknown) => void = () => {}) {
     store.listener = notify;
     this.runs = new RunManager(store, notify);
@@ -57,6 +58,7 @@ export class Service {
     this.repositories=new Repositories(store);
     this.github=new GitHubLinks(store);
     this.initializations=new GitInitializations(store);
+    this.usage = new UsageOverview(store);
   }
   static readonly budgetMutations = new Set(['budget/create', 'budget/link', 'budget/renew', 'budget/override']);
   private worktreeRoot(taskId:string,repositoryId:string){
@@ -277,6 +279,10 @@ export class Service {
         })();return{id};
       }
       case 'usage/read': {const i=z.object({provider:z.enum(['codex','claude','cursor','qwen','kimi','ollama','openrouter'])}).strict().parse(p);return withFreshness(await readUsage(i.provider));}
+      case 'usage/overview': {
+        const { refresh } = z.object({ refresh: z.boolean().default(false) }).strict().parse(p);
+        return this.usage.read(refresh);
+      }
       case 'budget/summary': return new RunBudgets(this.store).summary();
       case 'budget/link': {
         const i=z.object({profileId:identifier,poolId:identifier,reservation:z.number().int().positive().max(1e9)}).strict().parse(p);
@@ -303,6 +309,7 @@ export class Service {
         // Model existence and individual capabilities still require a probe. A manual name is not certification.
         this.store.db.prepare('INSERT INTO profiles(id,name,provider,model,endpoint,executable,capabilities) VALUES(?,?,?,?,?,?,?)')
           .run(id, input.name, input.provider, input.model, input.endpoint ?? null, input.executable ?? null, JSON.stringify({ modes: [], efforts: [], verification: 'unverified' }));
+        this.store.publish('profiles_changed', { profileId: id });
         return { id, ...input };
       }
       case 'run/start': {

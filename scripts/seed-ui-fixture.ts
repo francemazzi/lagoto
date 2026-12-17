@@ -37,8 +37,25 @@ function startRun(taskId: string, profileId: string, text: string, state = 'fini
 const emit = (taskId: string, runId: string, events: AdapterEvent[]) => { for (const event of events) store.event(taskId, runId, event.kind, event); };
 
 const verified = (modes: string[], efforts: string[]) => ({ modes, efforts, verification: 'passed', proof: { model: 'fixture', endpoint: null, identity: { runtime: 'fixture', version: '1' } } });
+const codexFixture = join(root, 'codex-fixture');
+writeFileSync(codexFixture, `#!/usr/bin/env node
+const command = process.argv[2];
+if (command === 'login') console.log('Logged in with ChatGPT');
+if (command === 'app-server') {
+  require('node:readline').createInterface({ input: process.stdin }).on('line', line => {
+    const request = JSON.parse(line);
+    if (request.id === undefined) return;
+    const result = request.method === 'account/rateLimits/read' ? { rateLimits: { limitId: 'codex', planType: 'plus',
+      primary: { usedPercent: 12, windowDurationMins: 300, resetsAt: Math.floor(Date.now() / 1000) + 3600 }
+    } } : {};
+    console.log(JSON.stringify({ jsonrpc: '2.0', id: request.id, result }));
+  });
+}
+`, { mode: 0o700 });
 async function profile(name: string, provider: string, capabilities: object, enabled = 1) {
-  const created = await call('profile/create', { name, provider, model: 'fixture', ...(provider === 'ollama' ? { endpoint: 'http://127.0.0.1:11434/v1' } : {}) });
+  const created = await call('profile/create', { name, provider, model: 'fixture',
+    ...(provider === 'codex' ? { executable: codexFixture } : {}),
+    ...(provider === 'ollama' ? { endpoint: 'http://127.0.0.1:11434/v1' } : {}) });
   store.db.prepare('UPDATE profiles SET capabilities=?,enabled=? WHERE id=?').run(JSON.stringify(capabilities), enabled, created.id);
   return created;
 }
@@ -102,6 +119,10 @@ store.event(task.id, run2, 'run_state', { state: 'finished' });
 // Run 3: a real Claude Code failure (expired OAuth session) with its cause.
 const run3 = startRun(task.id, claude.id, 'Riprova', 'failed');
 const normalize = claudeNormalizer();
+store.event(task.id, run3, 'raw', { payload: { type: 'rate_limit_event', rate_limit_info: { unifiedWindows: {
+  five_hour: { utilization: 0.25, resetsAt: Math.floor(Date.now() / 1000) + 3600 },
+  seven_day: { utilization: 0.10, resetsAt: Math.floor(Date.now() / 1000) + 7 * 86400 },
+} } } });
 emit(task.id, run3, frames('claude-2.1.283-auth-expired.json').flatMap(frame => normalize(frame)));
 store.event(task.id, run3, 'run_state', { state: 'failed', cause: 'auth', action: 'Rinnova l’accesso in Integrazioni.', message: 'Failed to authenticate: OAuth session expired' });
 await call('criterion/edit', { taskId: task.id, content: 'Il contratto compila su tutti i client', reason: 'Requisito iniziale' });

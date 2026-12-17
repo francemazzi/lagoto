@@ -47,7 +47,7 @@ describe('P09-I03 context occupancy is not cumulative usage', () => {
   });
 });
 
-import { parseCodexRateLimits, readUsage, withFreshness } from '../runtime/usage-sources.js';
+import { parseClaudeRateLimits, parseCodexRateLimits, readUsage, UsageOverview, withFreshness } from '../runtime/usage-sources.js';
 const realShape = { ordinaryUsageAllowed: true, rateLimits: { limitId: 'codex', primary: { usedPercent: 12.5, windowDurationMins: 10080, resetsAt: 1792001571 }, secondary: null, planType: 'plus', rateLimitReachedType: null, spendControlReached: false },
   rateLimitsByLimitId: { codex: { limitId: 'codex', primary: { usedPercent: 12.5, windowDurationMins: 10080, resetsAt: 1792001571 }, secondary: null, planType: 'plus', rateLimitReachedType: null, spendControlReached: false } }, accountId: 'must-not-appear' };
 describe('P09-I01 provider usage sources', () => {
@@ -78,5 +78,35 @@ describe('P09-I01 provider usage sources', () => {
     expect((await call('usage/read', { provider: 'cursor' })).state).toBe('unsupported');
     expect((await call('task/snapshot', { taskId: task.id })).task.id).toBe(task.id);
     expect(await call('budget/summary')).toMatchObject({ average: null });
+  });
+  it('preserves both Claude windows and expires the short window at its actual reset', () => {
+    const observed = '2026-12-17T10:00:00.000Z';
+    const epoch = (date: string) => Date.parse(date) / 1000;
+    const reading = parseClaudeRateLimits({ status: 'allowed', unifiedWindows: {
+      five_hour: { utilization: 0.25, resetsAt: epoch('2026-12-17T10:05:00Z') },
+      seven_day: { utilization: 0, resetsAt: epoch('2026-12-20T10:00:00Z') },
+    } }, observed);
+    expect(withFreshness(reading, new Date('2026-12-17T10:05:00Z')).observations).toMatchObject([
+      { source: 'stale', value: 25, window: { seconds: 18_000 } }, { source: 'measured', value: 0, window: { seconds: 604_800 } },
+    ]);
+    expect(parseClaudeRateLimits({ unifiedWindows: { five_hour: { utilization: 1.5 } } }, observed).observations).toEqual([]);
+  });
+  it('shows only enabled integrations and coalesces Codex refreshes across profiles', async () => {
+    const store = new Store(mkdtempSync(join(tmpdir(), 'lagoto-overview-'))); stores.push(store);
+    const insert = store.db.prepare('INSERT INTO profiles(id,name,provider,model,enabled) VALUES(?,?,?,?,?)');
+    insert.run('one', 'First', 'codex', 'm1', 1);
+    insert.run('two', 'Second', 'codex', 'm2', 1);
+    insert.run('off', 'Disabled', 'cursor', 'm3', 0);
+    let queries = 0;
+    const finished = new Promise<void>(resolve => { store.listener = () => resolve(); });
+    const overview = new UsageOverview(store, async () => {
+      queries++;
+      return { provider: 'codex', state: 'measured', ...parseCodexRateLimits(realShape), detail: '' };
+    });
+    expect(overview.read(false)).toMatchObject([{ profiles: ['First', 'Second'], refreshing: true, reading: null }]);
+    overview.read(true);
+    await finished;
+    expect(overview.read(false)).toMatchObject([{ provider: 'codex', refreshing: false, reading: { state: 'measured' } }]);
+    expect(queries).toBe(1);
   });
 });

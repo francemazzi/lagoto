@@ -18,7 +18,9 @@ Metriche distinte e non convertibili: token fatturati cumulativi, occupazione at
 
 | Integrazione | Fonte nota | Stato |
 | --- | --- | --- |
-| Codex | `thread/tokenUsage/updated` (sessione); `account/rateLimits/read` (quota account) | token di sessione osservati; quota da provare |
-| Claude Code | evento `result` con `usage` (sessione) | quota account non esposta |
+| Codex | `thread/tokenUsage/updated` (sessione); `account/rateLimits/read` (quota account) | quote account aggiornate ogni cinque minuti e su richiesta |
+| Claude Code | `result` con `usage` (sessione); `rate_limit_event` (quote riportate durante un turno) | finestre disponibili dall’ultimo evento registrato da Lagoto, con orario della lettura e indicazione di dato da aggiornare |
 | Qwen Code SDK / Ollama | evento `result` con `usage` | quota non esposta |
 | Cursor ACP | nessun evento di consumo osservato | `missing` |
+
+Il pannello **Utilizzo AI** si apre dalla barra dei menu di macOS o dalla toolbar di Lagoto. Le batterie sono ordinate dalla quota rimanente più alta alla più bassa. Ogni batteria usa la finestra principale più vicina all’esaurimento e apre il dettaglio delle finestre e dei reset. Le batterie con lettura assente o scaduta compaiono in fondo senza percentuale. La batteria giornaliera personale ha un riepilogo dedicato. Le letture scadono dopo 15 minuti o al reset della finestra, se precedente.

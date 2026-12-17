@@ -3,6 +3,7 @@ import SwiftUI
 @main struct LagotoApp: App {
     @State private var bridge = RuntimeBridge()
     @State private var events = EventStore()
+    @State private var usage = UsageMonitor()
     init() {
         #if DEBUG
         // Tests start from a clean layout: `-LagotoResetDefaults YES` forgets the stored workspace tab and width.
@@ -10,7 +11,7 @@ import SwiftUI
         #endif
     }
     var body: some Scene {
-        WindowGroup {
+        WindowGroup(id: "lagoto") {
             Group {
                 #if DEBUG
                 if UserDefaults.standard.bool(forKey: "LagotoShowcase") { ShowcaseView() } else { ContentView(bridge: bridge) }
@@ -19,9 +20,10 @@ import SwiftUI
                 #endif
             }
             .environment(events)
+            .environment(usage)
             .frame(minWidth: 900, minHeight: 620)
             .task {
-                bridge.onEvent = { events.ingest($0) }
+                connectUsage()
                 #if DEBUG
                 // `-LagotoWindowSize 1280x800` lets layout tests check fixed window sizes.
                 if let size = UserDefaults.standard.string(forKey: "LagotoWindowSize")?.split(separator: "x").compactMap({ Double($0) }), size.count == 2 {
@@ -31,10 +33,30 @@ import SwiftUI
                 #endif
                 await bridge.start()
             }
+            .onChange(of: bridge.ready, initial: true) { _, _ in
+                Task { await usage.connectionChanged(bridge) }
+            }
         }
         .defaultSize(width: 1280, height: 800)
         .commands {
             CommandGroup(replacing: .appInfo) { Button("Informazioni su Lagoto") { NSApplication.shared.orderFrontStandardAboutPanel() } }
         }
+        MenuBarExtra {
+            UsagePanel(bridge: bridge, fromMenuBar: true)
+                .environment(usage)
+                .task {
+                    connectUsage()
+                    await bridge.start()
+                    await usage.connectionChanged(bridge)
+                }
+        } label: {
+            UsageMenuLabel(usage: usage)
+        }
+        .menuBarExtraStyle(.window)
+    }
+
+    private func connectUsage() {
+        bridge.onEvent = { events.ingest($0) }
+        usage.start(bridge, events: events)
     }
 }
