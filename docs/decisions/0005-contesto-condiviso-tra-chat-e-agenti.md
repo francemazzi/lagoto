@@ -34,6 +34,8 @@ Le tappe proposte partono dopo la v0.1.0 dalla lavagna locale, poi aggiungono la
 
 La [navigazione per bot, progetti e file](0007-sidebar-bot-progetti-e-file.md) propone come raggiungere chat e fonti. I [bot collegati e la regia facoltativa](0008-bot-collegati-e-regia-facoltativa.md) specificano identità, assegnazione e ritorno dell'esito usando il contratto di contesto di questo ADR.
 
+Il collegamento Instinct–Crosswalk autorizzato nel thread è disciplinato da [ADR 0009](0009-instinct-crosswalk.md).
+
 ## Verifica
 
 - Riaprire una chat da un altro modello e recuperare obiettivo, decisione vigente e prossimo passo dalla stessa revisione.
@@ -46,3 +48,4 @@ La [navigazione per bot, progetti e file](0007-sidebar-bot-progetti-e-file.md) p
 | --- | --- |
 | 10 dicembre 2026 | Prima stesura |
 | 11 dicembre 2026 | Collegamento alle proposte per navigazione, bot e regia |
+| 17 dicembre 2026 | Collegamento alla decisione specifica per Instinct via Crosswalk |

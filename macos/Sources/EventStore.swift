@@ -8,6 +8,7 @@ enum EventTopic: Hashable, Sendable {
     case task(String)   // anything that changes one task: messages, runs, checkpoints, verifications, queue
     case tasks          // task lists: a run started, finished or started waiting for the user
     case profiles       // a profile verification changed
+    case crosswalk      // connection and mail intake status
     case budget         // allowances, renewals, overrides or a run reservation changed
     case queueReady(String) // a turn ended well and the next queued message of this task can be sent
 }
@@ -44,6 +45,9 @@ enum EventTopic: Hashable, Sendable {
         let payload = event["payload"]
         if event["ephemeral"].bool == true {
             switch kind {
+            case "crosswalk_changed":
+                signal(.crosswalk)
+                if let id = payload["taskId"].string { signal(.task(id)) }
             case "budget_changed": signal(.budget)
             case "profiles_changed": signal(.profiles)
             case "queue_changed": if let id = payload["taskId"].string { signal(.task(id)) }

@@ -71,8 +71,18 @@ Proposta dopo la v0.1.0. Un profilo di scambio associa un’identità e una supe
 | ChatGPT e Work | MCP personalizzati su web nei workspace abilitati. Le chat Work su web e Work Cloud su desktop possono sottoscrivere eventi del connettore (T29) | Da provare lettura e proposta in una chat abilitata. Per le chat ordinarie nell’app mobile, l’importazione selettiva è un percorso distinto e la cattura automatica resta da verificare. |
 | Dot | Sottoscrizioni a eventi MCP per le configurazioni supportate da OpenAI. S.space documenta un proprio collegamento a stanze condivise (T29) | Da provare il recapito di un cambiamento rilevante al Dot collegato e il ritorno del risultato. |
 | Meta Muse | Connettori personalizzati documentati da Meta. Un controllo periodico della casella è riportato da AgentMsgr (T31) | Da provare accesso al contesto e pubblicazione di un risultato per il progetto autorizzato. Misurare il ritardo con Muse inattiva. |
-| Instinct | Messaggistica documentata. Agent Tincan descrive una prova di attivazione via email (T32) | Percorso sperimentale soggetto ai termini e alle opzioni dell’account. Da verificare sia una risposta sia un incarico iniziato da Instinct attraverso un canale autorizzato. |
+| Instinct | Casella Crosswalk interrogata dal runtime locale di Lagoto. | Un incarico autorizzato nel thread avvia una verifica Codex in sola lettura quando arriva l’email attesa. [Configurazione](#instinct-via-crosswalk) |
 
 I modelli API e locali gestiti direttamente da Lagoto possono usare gli eventi del rispettivo adapter. I prodotti esterni mantengono le proprie identità, memoria e integrazioni. Per esempio, Grok Bot usa il proprio account e le relative routine, mentre Grok Build è una superficie di coding distinta. Contratti e fixture pubblici permettono ad altri connettori di aggiungere il supporto per capacità.
 
 Per indicare una capacità come provata registrare versione, account o piano supportato, modalità di autorizzazione, direzione, data del test e una rilettura o ricevuta osservabile. Provare anche scadenza, revoca, fonte offline, retry e aggiornamento concorrente. Le notifiche di un servizio attestano il recapito solo nella misura osservata. Il risultato va verificato nel thread o nella revisione a cui si riferisce. [Contratto](memory-handoff.md#contesto-condiviso-del-progetto) · [Tappe e prove](../ROADMAP.md#tappe-proposte-per-il-contesto-di-progetto)
+
+
+### Instinct via Crosswalk
+
+1. In **Integrazioni → Instinct via Crosswalk**, collega la chiave di una casella Crosswalk dedicata e l’indirizzo `@mail.instinct.com` mostrato nel workspace di Instinct. Lagoto salva la chiave nel Portachiavi del Mac.
+2. Apri **Incarichi da Instinct** nel thread Lagoto con i repository già preparati. Scegli un profilo Codex verificato, scrivi la verifica e premi **Autorizza un incarico**. Usa **Copia per Instinct** e invia quelle istruzioni nella chat con Instinct. Puoi spiegargli l’ambito della verifica usando i soli dettagli condivisibili.
+3. Con Lagoto in esecuzione, l’email con mittente verificato e oggetto esatto avvia una sola run. Il testo autorizzato rimane in Lagoto. Puoi cambiare thread mentre Codex lavora. Quando riapri il thread originale, il risultato è nella sua cronologia.
+4. **Rivedi risposta a Instinct** mostra testo e destinatario prima dell’invio. Se la conferma di Crosswalk va persa, **Verifica invio** cerca la stessa risposta nel thread email. Lagoto lascia l’esito incerto in attesa di conferma e conserva la risposta locale.
+
+Gli incarichi in attesa di email vengono controllati anche al successivo avvio di Lagoto. Un turno Codex interrotto segue la riconciliazione delle run di Lagoto. Il ripristino di un backup conserva la cronologia e disattiva le autorizzazioni Crosswalk dell’archivio ripristinato. [API Crosswalk](https://crosswalk.to/docs/http)

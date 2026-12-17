@@ -29,6 +29,7 @@ export class Store {
         this.db.prepare('INSERT OR REPLACE INTO runtime_owner VALUES(1,?,?,?)').run(process.pid, started, this.lockToken);
       }).immediate();
       migrate(this.db);
+      this.db.prepare("UPDATE crosswalk_jobs SET reply_state='uncertain' WHERE reply_state='sending'").run();
       // Rebuild only once when upgrading a journal that predates the projection.
       if (!this.db.prepare('SELECT 1 FROM transcript LIMIT 1').get()) {
         this.db.transaction(() => {

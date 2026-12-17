@@ -23,8 +23,8 @@ export class RunManager {
     const event = this.store.event(taskId, runId, kind, payload) as { payload: string } | undefined;
     if (event && !this.store.listener) this.notify({ ...event, payload: JSON.parse(event.payload) });
   }
-  async start(taskId: string, profileId: string, prompt: string, requestId: string, mode: 'plan' | 'agent', secret?: string, effort?: string, context?:string, handoffId?:string, queueId?:string) {
-    const fingerprint = createHash('sha256').update(JSON.stringify({ taskId, profileId, prompt, mode, effort: effort ?? null, queueId:queueId??null })).digest('hex');
+  async start(taskId: string, profileId: string, prompt: string, requestId: string, mode: 'plan' | 'agent', secret?: string, effort?: string, context?:string, handoffId?:string, queueId?:string, externalAudit?: { authorize: () => void }) {
+    const fingerprint = createHash('sha256').update(JSON.stringify({ taskId, profileId, prompt, mode, effort: effort ?? null, queueId:queueId??null, ...(externalAudit ? {externalAudit: true} : {}) })).digest('hex');
     const existing = this.store.db.prepare('SELECT run_id,fingerprint FROM run_requests WHERE id=?').get(requestId) as { run_id: string; fingerprint: string | null } | undefined;
     if (existing) {
       const prior = this.store.db.prepare('SELECT * FROM runs WHERE id=?').get(existing.run_id) as { task_id: string; profile_id: string };
@@ -38,7 +38,8 @@ export class RunManager {
     const profile = this.store.db.prepare('SELECT * FROM profiles WHERE id=? AND enabled=1').get(profileId) as Profile | undefined;
     if (!profile) throw new AppError(404, 'Profilo non disponibile');
     const capabilities = JSON.parse(profile.capabilities);
-    if (!capabilities.modes?.includes(mode)) throw new AppError(400, 'Modalità non verificata per questo profilo');
+    const supportedMode = externalAudit && mode === 'plan' && profile.provider === 'codex' ? 'agent' : mode;
+    if (!capabilities.modes?.includes(supportedMode)) throw new AppError(400, 'Modalità non verificata per questo profilo');
     if (effort && !capabilities.efforts?.includes(effort)) throw new AppError(400, 'Effort non supportato');
     let identity:unknown;
     if(this.adapterFactory===startAdapter){
@@ -59,6 +60,7 @@ export class RunManager {
     const runId = randomUUID();
     try {
       this.store.db.transaction(() => {
+        externalAudit?.authorize();
         if(queueId && !this.store.db.prepare("UPDATE queued_messages SET state='delivered' WHERE id=? AND task_id=? AND state='queued'").run(queueId,taskId).changes)
           throw new AppError(409,'Messaggio in coda non disponibile');
         this.store.db.prepare('INSERT INTO runs(id,task_id,profile_id,state,model,created_at) VALUES(?,?,?,?,?,?)').run(runId, taskId, profileId, 'starting', profile.model, now());
@@ -74,7 +76,7 @@ export class RunManager {
     this.active.set(runId, running);
     const launch = async () => {
     try {
-      const startup = this.adapterFactory({ profile, cwd: repositories[0]!.path, directories: repositories.map(r => r.path), prompt:transportPrompt, mode, effort, secret,
+      const startup = this.adapterFactory({ profile, cwd: repositories[0]!.path, directories: repositories.map(r => r.path), prompt:transportPrompt, mode, effort, secret, externalAudit: !!externalAudit,
         home: join(this.store.directory, 'profiles', profile.id),
         onProcess:client=>new ProcessLeases(this.store).track('run',runId,client),
         onEvent: (event: AdapterEvent) => {

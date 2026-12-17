@@ -10,6 +10,7 @@ import Observation
     private var buffer = Data()
     private var pending: [String: CheckedContinuation<JSONValue, Error>] = [:]
     private var generation = UUID()
+    private var instinctLoop: Task<Void, Never>?
     var onEvent: ((JSONValue) -> Void)?
 
     func start() async {
@@ -56,6 +57,12 @@ import Observation
             let response = try await call("initialize", ["protocolVersion": .number(1)])
             guard response["protocolVersion"].number == 1 else { throw RPCError(code: -1, message: "Versione del runtime incompatibile") }
             ready = true; status = "Archivio locale pronto"
+            instinctLoop = Task { [weak self] in
+                while !Task.isCancelled {
+                    if let self, self.ready { try? await self.checkInstinct() }
+                    do { try await Task.sleep(for: .seconds(12)) } catch { return }
+                }
+            }
         } catch { stop(); disconnected(error.localizedDescription) }
     }
 
@@ -92,11 +99,15 @@ import Observation
         }
     }
     private func disconnected(_ message: String) {
+        instinctLoop?.cancel(); instinctLoop = nil
         ready = false; status = message
         for continuation in pending.values { continuation.resume(throwing: RPCError(code: -1, message: message)) }
         pending.removeAll()
     }
-    func stop() { try? input?.close(); input = nil }
+    func stop() {
+        instinctLoop?.cancel(); instinctLoop = nil
+        try? input?.close(); input = nil
+    }
     func restart() async {
         ready = false; status = "Arresto e riconciliazione…"; stop()
         for _ in 0..<200 { if child?.isRunning != true { break }; try? await Task.sleep(for: .milliseconds(50)) }

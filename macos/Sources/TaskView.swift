@@ -17,6 +17,7 @@ struct TaskView: View {
     @AppStorage("workspace.tab") private var workspaceTab = "files"
     @AppStorage("workspace.width") private var workspaceWidth = 380.0
     @State private var delivery = false
+    @State private var instinct = false
     @State private var exporting = false
     @State private var criteriaOpen = true
     @State private var diff: JSONValue = .null
@@ -52,6 +53,8 @@ struct TaskView: View {
                 }
                 Spacer()
                 if budget["configured"].bool == true { Text(budgetLabel).font(.caption).foregroundStyle(.secondary).help("Budget personale, quota provider non disponibile") }
+                Button("Incarichi da Instinct", systemImage: "envelope") { instinct = true }.labelStyle(.iconOnly)
+                    .help("Incarichi da Instinct via Crosswalk").accessibilityIdentifier("instinct-jobs")
                 Button("Pannello del lavoro", systemImage: "sidebar.right") { inspector.toggle(); if inspector { Task { await refreshInspector() } } }.labelStyle(.iconOnly).help("File, anteprima, modifiche e dettagli (⌥⌘I)").keyboardShortcut("i", modifiers: [.command, .option]).accessibilityIdentifier("task-inspector")
             }.padding(20)
             Divider()
@@ -88,6 +91,7 @@ struct TaskView: View {
         .overlay(alignment: .bottomLeading) { if let switchMilliseconds { Text("\(switchMilliseconds)").font(.system(size: 1)).opacity(0.02).accessibilityIdentifier("switch-timing").accessibilityLabel("\(switchMilliseconds)") } }
         #endif
         .sheet(isPresented: $showHandoff) { handoffSheet }
+        .sheet(isPresented: $instinct) { InstinctJobsSheet(bridge: bridge, work: work, profiles: profiles, prepared: snapshot?.repositories.isEmpty == false) }
         .sheet(isPresented: $delivery) { DeliverySheet(bridge: bridge, taskID: work.id) }
         .sheet(isPresented: $exporting) { ExportSheet(bridge: bridge, taskID: work.id) }
         .task {

@@ -27,6 +27,7 @@ Questa cartella raccoglie le decisioni di Lagoto che vincolano prodotto, archite
 | [0006](0006-nodo-autogestito-e-wiki-esportabile.md) | Nodo autogestito e wiki esportabile | architettura | proposta |
 | [0007](0007-sidebar-bot-progetti-e-file.md) | Navigazione per bot, progetti e file | prodotto | proposta |
 | [0008](0008-bot-collegati-e-regia-facoltativa.md) | Bot collegati e regia facoltativa | architettura e prodotto | proposta |
+| [0009](0009-instinct-crosswalk.md) | Instinct via Crosswalk | architettura e prodotto | accettata il 17 dicembre 2026 |
 
 Le questioni non ancora decise sono in [questioni-aperte.md](questioni-aperte.md). I confronti con prodotti simili, che alimentano le decisioni di posizionamento, sono in [../competitors/](../competitors/README.md).
 

@@ -28,9 +28,15 @@ import { searchArchive } from './search.js';
 import { listDirectory, readWorkspaceFile, fileDiff } from './workspace-files.js';
 import { childrenReport, stopChild } from './children.js';
 import { readUsage, withFreshness } from './usage-sources.js';
+import { CrosswalkJobs } from './crosswalk.js';
+
+const crosswalkKey = z.string().regex(/^[A-Za-z0-9._~-]{12,512}$/);
+const crosswalkCredential = { connectionId: identifier, key: crosswalkKey };
+const instinctSender = z.email().transform(s => s.toLowerCase()).refine(s => s.endsWith('@mail.instinct.com'));
 
 export class Service {
   readonly runs: RunManager;
+  readonly crosswalk: CrosswalkJobs;
   readonly profiles: ProfileVerifier;
   readonly handoffs: Handoffs;
   readonly verifications:Verifications;
@@ -41,7 +47,9 @@ export class Service {
   readonly initializations:GitInitializations;
   constructor(readonly store: Store, notify: (event: unknown) => void = () => {}) {
     store.listener = notify;
-    this.runs = new RunManager(store, notify); this.profiles = new ProfileVerifier(store,notify);
+    this.runs = new RunManager(store, notify);
+    this.crosswalk = new CrosswalkJobs(store, this.runs);
+    this.profiles = new ProfileVerifier(store,notify);
     this.verifications=new Verifications(store,notify);
     this.handoffs=new Handoffs(store,this.runs,this.verifications);
     this.deliveries=new Deliveries(store);
@@ -67,6 +75,43 @@ export class Service {
       case 'initialize': {
         const input = z.object({ protocolVersion: z.literal(protocolVersion) }).strict().parse(p);
         return { protocolVersion: input.protocolVersion, version: APP_VERSION, platform: process.platform, arch: process.arch, sqlite: this.store.db.prepare('SELECT sqlite_version() AS version').get() };
+      }
+      case 'crosswalk/connection': return this.crosswalk.status();
+      case 'crosswalk/connect': {
+        const input = z.object({ id: identifier, sender: instinctSender, key: crosswalkKey }).strict().parse(p);
+        return this.crosswalk.connect(input.id, input.sender, input.key);
+      }
+      case 'crosswalk/disconnect': {
+        const { id } = z.object({ id: identifier }).strict().parse(p);
+        return this.crosswalk.disconnect(id);
+      }
+      case 'crosswalk/sync': {
+        const input = z.object(crosswalkCredential).strict().parse(p);
+        return this.crosswalk.sync(input.connectionId, input.key);
+      }
+      case 'crosswalk/jobs': {
+        const { taskId } = z.object({ taskId: identifier }).strict().parse(p);
+        return this.crosswalk.list(taskId);
+      }
+      case 'crosswalk/arm': {
+        const input = z.object({ id: identifier, taskId: identifier, profileId: identifier, prompt: z.string().trim().min(1).max(12000) }).strict().parse(p);
+        return this.crosswalk.arm(input.id, input.taskId, input.profileId, input.prompt);
+      }
+      case 'crosswalk/cancel': {
+        const { id } = z.object({ id: identifier }).strict().parse(p);
+        return this.crosswalk.cancel(id);
+      }
+      case 'crosswalk/reply/preview': {
+        const { id } = z.object({ id: identifier }).strict().parse(p);
+        return this.crosswalk.preview(id);
+      }
+      case 'crosswalk/reply/send': {
+        const input = z.object({ id: identifier, ...crosswalkCredential, hash: z.string().regex(/^[a-f0-9]{64}$/) }).strict().parse(p);
+        return this.crosswalk.send(input.id, input.connectionId, input.key, input.hash);
+      }
+      case 'crosswalk/reply/reconcile': {
+        const input = z.object({ id: identifier, ...crosswalkCredential }).strict().parse(p);
+        return this.crosswalk.reconcile(input.id, input.connectionId, input.key);
       }
       case 'backup/create': {const {destination}=z.object({destination:z.string().min(1)}).strict().parse(p);return createBackup(this.store,destination);}
       case 'backup/restore': {const {source,destination}=z.object({source:z.string().min(1),destination:z.string().min(1)}).strict().parse(p);return restoreBackup(source,destination);}

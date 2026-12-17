@@ -6,6 +6,8 @@
 - **Decide:** da approvare
 - **Ambito:** bot creati in Lagoto, assistenti esterni, delega dal progetto dopo la v0.1.0
 
+Il percorso nativo per gli incarichi Instinct via Crosswalk è stato approvato e collaudato separatamente in [ADR 0009](0009-instinct-crosswalk.md).
+
 ## Contesto
 
 Orca crea bot persistenti che usano un harness supportato. Un bot può passare un lavoro di codice a un worker in un workspace dedicato. Le chat di gruppo permettono menzioni fra bot Orca, anche su host abbinati. L'orchestrazione CLI aggiunge run, assegnazioni, worker supervisionati, messaggi e punti di decisione. L'importazione locale esaminata cerca OpenClaw, Hermes e OpenBot e mappa l'origine al bot Orca creato dall'importazione. Questo codice riguarda quelle tre origini. [Bot Orca](https://orca.dev/docs/bots) · [Orchestrazione Orca](https://orca.dev/docs/cli/orchestration) · [Importazione nel sorgente](https://github.com/stablyai/orca/blob/4717e18fea1cf4d745d7a015728a66132c3d861b/src/main/bots/bot-import-sources.ts)
@@ -54,7 +56,7 @@ Grok documenta [chat di gruppo con bot cloud](https://docs.grok.com/grok-bot/cre
 | Grok Bot | Webhook per avviare una routine configurata sul bot esistente, MCP remoto per fargli leggere il contesto e proporre un risultato | Primo candidato esterno. La risposta HTTP del trigger attesta l'accettazione della richiesta. Il 12 dicembre un bot isolato dell'account ha restituito il risultato nel thread sintetico. Restano da provare la chat nativa e la delega di Giada. Grok Build via ACP è un prodotto distinto. [Routine](https://docs.grok.com/grok-bot/routine-triggers#webhooks) · [MCP](https://docs.grok.com/grok-bot/mcp) · [Grok Build](https://docs.grok.com/build/overview) |
 | Dot | Sottoscrizione a eventi MCP per i Dot supportati e abilitati nel workspace | Da verificare collegamento dell'istanza, recapito dell'evento, restituzione del risultato e controlli dello spazio. [OpenAI MCP Events](https://developers.openai.com/plugins/build/mcp-events) |
 | Meta Muse | [Connettore personalizzato](https://www.meta.com/en-gb/help/superintelligence/1687253048996149/) | Da verificare se Muse può ricevere un incarico da inattiva, con quale ritardo e come restituisce il risultato. [Fonti T31](../sources.md) |
-| Instinct | Canali di messaggistica ufficiali. Integrazione via email descritta da Agent Tincan | Percorso di delega sperimentale. Da verificare supporto e autorizzazione del canale per l'account, identità del destinatario e correlazione della risposta. [Instinct](https://instinct.com/) · [Agent Tincan](https://github.com/mvanhorn/agent-tincan) |
+| Instinct | Casella Crosswalk interrogata dal runtime locale di Lagoto | Verificato il giro nativo su un incarico in sola lettura e il ritorno dopo la riapertura del thread. [ADR 0009](0009-instinct-crosswalk.md) |
 
 Per una prova cloud serve un endpoint autorizzato e raggiungibile quando il connettore deve leggere il contesto o restituire l'esito. La prova locale parte con un profilo già supportato e mantiene indipendente la modalità desktop. Il nodo autogestito è una scelta separata in [ADR 0006](0006-nodo-autogestito-e-wiki-esportabile.md). [Matrice delle integrazioni](../integrations.md#scambio-di-contesto-con-altri-agenti)
 
@@ -93,7 +95,7 @@ La sidebar può rendere raggiungibili bot con capacità diverse. La prima regia 
 
 - Eseguire un incarico diretto con un profilo locale, poi assegnare dallo stesso thread un incarico in Regia. Verificare che il risultato riporti autore, incarico e revisione del contesto.
 - Ripetere il flusso con un Grok Bot collegato. Osservare prima l'accettazione del trigger, poi un risultato leggibile associato alla stessa richiesta. Provare revoca, contesto di un progetto diverso, ritardi, invio ripetuto e fallimento della riconciliazione.
-- Abilitare la delega a Dot, Muse o Instinct quando la stessa prova riesce per la superficie e l'account interessati. Per i bot con sola apertura esterna, verificare che la UI apra l'istanza prevista.
+- Abilitare la delega a Dot o Muse quando la stessa prova riesce per la superficie e l’account interessati. Per Instinct si applica [ADR 0009](0009-instinct-crosswalk.md). Per i bot con sola apertura esterna, verificare che la UI apra l'istanza prevista.
 - Nello stesso thread inviare due richieste sintetiche a bot diversi e far rientrare gli esiti in ordine inverso. Dopo la riapertura verificare autore, messaggio di origine, assenza di duplicati e thread di controllo vuoto.
 - Provare due membri distinti tramite il solo collegamento a Giada. Verificare dai rispettivi registri chi ha eseguito ogni incarico. Ripetere con membro rimosso e con un tag citato in una risposta, verificando che nessuno dei due casi produca un nuovo invio.
 
@@ -106,3 +108,4 @@ La sidebar può rendere raggiungibili bot con capacità diverse. La prima regia 
 | 12 dicembre 2026 | Documentati il blocco all'accesso a Grok Bot e l'esito della prova locale di correlazione MCP |
 | 12 dicembre 2026 | Verificato il giro con Grok Bot reale e rilettura nel thread sintetico |
 | 13 dicembre 2026 | Chat unica, menzioni e verifica della delega al team tramite Giada |
+| 17 dicembre 2026 | Collegamento al percorso Instinct–Crosswalk approvato in ADR 0009 |

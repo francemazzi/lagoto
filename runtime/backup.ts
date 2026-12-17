@@ -55,6 +55,7 @@ export async function restoreBackup(source:string,destination:string){
       const payload={...JSON.parse(row.payload),state:'restored'};
       restored.db.prepare("UPDATE external_actions SET state='restored',payload=? WHERE id=?").run(JSON.stringify(payload),row.id);
     }
+    restored.db.exec("DELETE FROM crosswalk_connection; UPDATE crosswalk_jobs SET cancelled=1 WHERE id NOT IN (SELECT id FROM run_requests); UPDATE crosswalk_jobs SET reply_state='disabled' WHERE reply_state<>'sent';");
     restored.db.prepare("UPDATE handoffs SET state='cancelled',error='Nuovo ambiente: nuova anteprima richiesta' WHERE state NOT IN ('started','cancelled')").run();
     restored.db.prepare("UPDATE verifications SET state='stale' WHERE state='passed'").run();
     const tasks=restored.db.prepare('SELECT DISTINCT task_id FROM task_repositories').all() as {task_id:string}[];

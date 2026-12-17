@@ -30,6 +30,8 @@ struct IntegrationsView: View {
                     }
                     Text("Codex, Claude e Cursor usano il login dei rispettivi CLI ufficiali. Le chiavi API restano nel Portachiavi di questo Mac.").font(.callout).foregroundStyle(.secondary)
                     Divider()
+                    InstinctConnectionView(bridge: bridge)
+                    Divider()
                 }
                 HStack { Text("Profili").font(.title2); Spacer(); Button("Aggiungi profilo", systemImage: "plus") { adding = true }.accessibilityIdentifier("add-profile") }
                 ForEach(profiles) { profile in

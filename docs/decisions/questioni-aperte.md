@@ -25,6 +25,7 @@ Punti in cui le fonti divergono o manca una decisione. Ogni voce indica le fonti
 - **Fonti:** [Paper/README.md](../../Paper/README.md) v0.2; [memoria e handoff](../memory-handoff.md); [ROADMAP.md §3](../../ROADMAP.md).
 - **Proposte del 10 dicembre 2026:** [0005](0005-contesto-condiviso-tra-chat-e-agenti.md) per ubicazione del contesto, Pensiero libero e integrazioni. [0006](0006-nodo-autogestito-e-wiki-esportabile.md) per pubblicazione della wiki e modalità autogestita.
 - **Proposte dell'11 dicembre 2026:** [0007](0007-sidebar-bot-progetti-e-file.md) per navigazione e file. [0008](0008-bot-collegati-e-regia-facoltativa.md) per collegamento dei bot e delega facoltativa sul contesto di progetto. Da verificare il giro completo per ogni bot esterno e approvare il perimetro rispetto alla sospensione di Cowork in [0004](0004-posizionamento-contesto-di-progetto.md).
+- **Decisione del 17 dicembre 2026:** [0009](0009-instinct-crosswalk.md) approva il percorso Instinct–Crosswalk per singole verifiche Codex autorizzate nel thread.
 - **Si chiude con:** approvazione delle decisioni applicabili e adozione delle relative tappe in [ROADMAP](../../ROADMAP.md#tappe-proposte-per-il-contesto-di-progetto).
 
 ## Q4 — Nodo autogestito raggiungibile a Mac spento

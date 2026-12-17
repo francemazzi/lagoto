@@ -17,7 +17,7 @@ export type PermissionDecision = boolean | { allow: boolean; optionId?: string }
 export type Permission = (tool: string, input: unknown, choices?: PermissionChoice[]) => Promise<PermissionDecision>;
 const allowed = (decision: PermissionDecision) => typeof decision === 'boolean' ? decision : decision.allow;
 const picked = (decision: PermissionDecision) => typeof decision === 'object' ? decision.optionId : undefined;
-export type RunOptions = { profile: Profile; cwd: string; directories: string[]; prompt: string; mode: 'plan' | 'agent'; effort?: string; secret?: string; home: string; onEvent: (event: AdapterEvent) => void; permission: Permission; onProcess?:(client:JsonProcess)=>void;
+export type RunOptions = { profile: Profile; cwd: string; directories: string[]; prompt: string; mode: 'plan' | 'agent'; externalAudit?: boolean; effort?: string; secret?: string; home: string; onEvent: (event: AdapterEvent) => void; permission: Permission; onProcess?:(client:JsonProcess)=>void;
   /** Internal test harness can constrain the SDK worker with an OS policy; never exposed over IPC. */
   workerLauncher?:(command:string,args:string[],cwd:string,environment:Record<string,string>)=>JsonProcess };
 export interface RunningAdapter { sessionId: string | null; completion: Promise<void>; stop(): Promise<void> }
@@ -99,6 +99,7 @@ async function startCodex(options: RunOptions): Promise<RunningAdapter> {
   client.onMessage = message => {
     options.onEvent({ kind: 'raw', payload: message });
     if (message.method?.endsWith('/requestApproval') && message.id != null) {
+      if (options.externalAudit) { client.send({ jsonrpc: '2.0', id: message.id, result: { decision: 'decline' } }); return; }
       const choices: PermissionChoice[] = [{ id: 'accept', label: 'Consenti una volta', kind: 'allow' }, { id: 'decline', label: 'Rifiuta', kind: 'reject' }];
       void options.permission(message.method, message.params, choices).then(decision => { const wanted = picked(decision); client.send({ jsonrpc: '2.0', id: message.id, result: { decision: wanted && choices.some(choice => choice.id === wanted) ? wanted : allowed(decision) ? 'accept' : 'decline' } }); }).catch(error => reject(error)); return;
     }
@@ -113,11 +114,11 @@ async function startCodex(options: RunOptions): Promise<RunningAdapter> {
     }
   };
   try {
-    const thread = await client.request('thread/start', { model: options.profile.model, cwd: options.cwd, approvalPolicy: 'on-request', sandbox: options.mode === 'plan' ? 'read-only' : 'workspace-write',
-      config: { 'features.multi_agent': false }, developerInstructions: 'Work only in the explicitly authorized project directories. Ask before external side effects.' });
+    const thread = await client.request('thread/start', { model: options.profile.model, cwd: options.cwd, approvalPolicy: options.externalAudit ? 'never' : 'on-request', sandbox: options.mode === 'plan' ? 'read-only' : 'workspace-write',
+      config: { 'features.multi_agent': false, ...(options.externalAudit ? {web_search: 'disabled'} : {}) }, developerInstructions: 'Work only in the explicitly authorized project directories. Ask before external side effects.' });
     const response = await client.request('turn/start', { threadId: thread.thread.id, input: [{ type: 'text', text: options.prompt, text_elements: [] }],
       ...(options.effort ? { effort: options.effort } : {}),
-      sandboxPolicy: options.mode === 'plan' ? { type: 'readOnly' } : { type: 'workspaceWrite', writableRoots: options.directories, networkAccess: false, excludeTmpdirEnvVar: true, excludeSlashTmp: true } });
+      sandboxPolicy: options.mode === 'plan' ? { type: 'readOnly', ...(options.externalAudit ? {networkAccess: false} : {}) } : { type: 'workspaceWrite', writableRoots: options.directories, networkAccess: false, excludeTmpdirEnvVar: true, excludeSlashTmp: true } });
     turnId = response.turn.id;
     return { sessionId: thread.thread.id, completion,
       stop: async () => { if (!finished && turnId) { try { await client.request('turn/interrupt', { threadId: thread.thread.id, turnId }); } catch {} } await client.stop(); } };
